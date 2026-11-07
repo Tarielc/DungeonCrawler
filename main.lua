@@ -2,6 +2,7 @@ require "map"
 require "player"
 require "coin"
 require "collisionManager"
+require "orc"
 
 -- used to display hitboxes, when true
 debug = true
@@ -24,10 +25,15 @@ function love.load()
     table.insert(physical_objects, coin1)
     local coin2 = Coin.new(880, 520)
     table.insert(physical_objects, coin2)
+
+    local orc = Orc.new(600, 140)
+    table.insert(physical_objects, orc)
     
     collisionManager = CollisionManager.new()
+
     collisionManager:addCollision(player, coin1, function() collectCoin(coin1) end, true)
     collisionManager:addCollision(player, coin2, function() collectCoin(coin2) end, true)
+    collisionManager:addCollision(player, orc, function() player:flashDamage() end, false)
 end
 
 function love.update(dt)

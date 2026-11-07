@@ -16,6 +16,8 @@ function Player.new(x, y)
     self.scale = 2
     self.facing = 1
 
+    self.flashTimer = 0
+
     self.playerImg = love.graphics.newImage("assets/sprites/soldier.png")
 
     -- create animation controller
@@ -34,9 +36,17 @@ end
 function Player:update(dt, map)
     self.animation:update(dt)
     self:movement(dt, map)
+
+    if self.flashTimer > 0 then
+        self.flashTimer = self.flashTimer - dt
+    end
 end
 
 function Player:draw()
+    if self.flashTimer > 0 then
+        love.graphics.setColor(1, 0.2, 0.2)
+    end
+
     self.animation:draw(
         self.x, self.y,
         self.facing,
@@ -138,4 +148,9 @@ end
 function Player:getHitbox()
     local hitbox = self.hitbox:getHitbox(self.x, self.y)
     return hitbox
+end
+
+-- flash player sprite to simulate damage
+function Player:flashDamage()
+    self.flashTimer = 1
 end
