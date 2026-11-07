@@ -17,7 +17,7 @@ function Coin.new(x, y)
     self.animation = Animation.new(self.coinImg, 8, 2)
 
     self.animation:createAnimation("idle", 1, 8, 1)
-    self.animation:createAnimation("collect", 9, 16, 1)
+    self.animation:createAnimation("collect", 9, 16, 1.5)
     self.animation:play("idle")
 
     self.hitbox = Hitbox.new(8, 8, 0, -2, self.scale)
@@ -36,5 +36,10 @@ function Coin:draw()
         self.scale
     )
 
-    drawHitbox(self.hitbox:getHitbox(self.x, self.y), GREEN)
+    drawHitbox(self:getHitbox(), GREEN)
+end
+
+function Coin:getHitbox()
+    local hitbox = self.hitbox:getHitbox(self.x, self.y)
+    return hitbox
 end

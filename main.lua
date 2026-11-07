@@ -1,6 +1,7 @@
 local sti = require "Libraries/sti"
 require "player"
 require "coin"
+require "collisionManager"
 
 -- used to display hitboxes, when true
 debug = true
@@ -18,6 +19,13 @@ function love.load()
 
     coin = Coin.new(400, 500)
     table.insert(physical_objects, coin)
+
+    collisionManager = CollisionManager.new()
+    local funcToCall = function()
+        coin.animation:play("collect")
+    end
+    
+    collisionManager:addCollision(player, coin, funcToCall)
 end
 
 function love.update(dt)
@@ -25,6 +33,7 @@ function love.update(dt)
         object:update(dt)
     end
     map:update(dt)
+    collisionManager:update(dt)
 end
 
 function love.draw()

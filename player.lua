@@ -43,7 +43,7 @@ function Player:draw()
         self.scale
     )
     
-    drawHitbox(self.hitbox:getHitbox(self.x, self.y), RED)
+    drawHitbox(self:getHitbox(), RED)
 end
 
 -- Control player movement
@@ -84,3 +84,7 @@ function Player:movement(dt)
     end
 end
 
+function Player:getHitbox()
+    local hitbox = self.hitbox:getHitbox(self.x, self.y)
+    return hitbox
+end
