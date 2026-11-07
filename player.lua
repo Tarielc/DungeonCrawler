@@ -1,3 +1,4 @@
+require "CONSTANTS"
 require "animation"
 require "hitbox"
 
@@ -42,15 +43,7 @@ function Player:draw()
         self.scale
     )
     
-    -- draw hitbox rectangle when in debug mode
-    if debug == true then
-        local hb = self.hitbox:getHitbox(self.x, self.y)
-        love.graphics.setColor(1, 0, 0, 0.5)
-        love.graphics.rectangle("fill", hb.x, hb.y, hb.width, hb.height)
-        
-        -- reset color
-        love.graphics.setColor(1, 1, 1, 1)
-    end
+    drawHitbox(self.hitbox:getHitbox(self.x, self.y), RED)
 end
 
 -- Control player movement

@@ -1,5 +1,6 @@
 local sti = require "Libraries/sti"
 require "player"
+require "coin"
 
 -- used to display hitboxes, when true
 debug = true
@@ -11,9 +12,12 @@ function love.load()
     map = sti("maps/dungeon.lua")
 
     physical_objects = {}
-
+    
     player = Player.new(300, 400)
     table.insert(physical_objects, player)
+
+    coin = Coin.new(400, 500)
+    table.insert(physical_objects, coin)
 end
 
 function love.update(dt)
@@ -30,4 +34,15 @@ function love.draw()
         object:draw()
     end
 
+end
+
+-- draw hitbox rectangle when debug mode on
+function drawHitbox(hb, color)
+    if debug == true then
+        love.graphics.setColor(color)
+        love.graphics.rectangle("fill", hb.x, hb.y, hb.width, hb.height)
+        
+        -- reset color
+        love.graphics.setColor(1, 1, 1, 1)
+    end
 end
