@@ -1,4 +1,4 @@
-local sti = require "Libraries/sti"
+require "map"
 require "player"
 require "coin"
 require "collisionManager"
@@ -13,7 +13,7 @@ function love.load()
     -- for pixel art game, we want to use nearest neighbor filter
     love.graphics.setDefaultFilter("nearest", "nearest")
 
-    map = sti("maps/dungeon.lua")
+    map = Map.new()
 
     physical_objects = {}
     
@@ -33,7 +33,7 @@ end
 function love.update(dt)
     for i = #physical_objects, 1, -1 do
         local object = physical_objects[i]
-        object:update(dt)
+        object:update(dt, map)
 
         if object.destroyed then
             object:destroy()

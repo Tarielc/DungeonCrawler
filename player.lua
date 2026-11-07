@@ -31,9 +31,9 @@ function Player.new(x, y)
     return self
 end
 
-function Player:update(dt)
+function Player:update(dt, map)
     self.animation:update(dt)
-    self:movement(dt)
+    self:movement(dt, map)
 end
 
 function Player:draw()
@@ -47,7 +47,7 @@ function Player:draw()
 end
 
 -- Control player movement
-function Player:movement(dt)
+function Player:movement(dt, map)
     local move_h = 0
     local move_v = 0
     -- Horizontal movement input
@@ -75,12 +75,63 @@ function Player:movement(dt)
         if move_h ~= 0 then
             self.facing = (move_h > 0) and 1 or -1
         end
-        -- apply normalized movement speed
-        self.y = self.y + (math.sin(direction) * self.speed * dt)
-        self.x = self.x + (math.cos(direction) * self.speed * dt)
+        -- apply normalized movement speed, one axis at a time so the
+        -- player slides along walls instead of sticking to them
+        local dx = math.cos(direction) * self.speed * dt
+        local dy = math.sin(direction) * self.speed * dt
+        self:moveX(dx, map)
+        self:moveY(dy, map)
     else
         -- if no movement input, play idle animation
         self.animation:play("idle")
+    end
+end
+
+-- move horizontally, snap against solid tile
+function Player:moveX(dx, map)
+    if dx == 0 then return end
+    self.x = self.x + dx
+
+    -- check collision with solid tiles around hitbox
+    if not map then return end
+
+    local hb = self:getHitbox()
+    if map:rectCollides(hb) then
+        local tw = map.tileWidth
+        if dx > 0 then
+            -- right edge hit a tile: align it to that tile's left edge
+            local tileX = math.floor((hb.x + hb.width) / tw)
+            hb.x = tileX * tw - hb.width
+        else
+            -- left edge hit a tile: align it to that tile's right edge
+            local tileX = math.floor(hb.x / tw) + 1
+            hb.x = tileX * tw
+        end
+        self.x = hb.x - self.hitbox.offsetX + self.hitbox.width / 2
+    end
+end
+
+-- move vertically, snap against solid tile
+function Player:moveY(dy, map)
+    if dy == 0 then return end
+    self.y = self.y + dy
+
+    -- check collision with solid tiles around hitbox
+    if not map then return end
+
+    local hb = self:getHitbox()
+    if map:rectCollides(hb) then
+        local th = map.tileHeight
+        if dy > 0 then
+            -- bottom edge hit a tile: align it to that tile's top edge
+            local tileY = math.floor((hb.y + hb.height) / th)
+            hb.y = tileY * th - hb.height
+        else
+            -- top edge hit a tile: align it to that tile's bottom edge
+            local tileY = math.floor(hb.y / th) + 1
+            hb.y = tileY * th
+        end
+        self.y = hb.y - self.hitbox.offsetY + self.hitbox.height / 2
     end
 end
 
