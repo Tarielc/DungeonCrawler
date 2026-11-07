@@ -1,4 +1,5 @@
 require "animation"
+require "hitbox"
 
 Player = {}
 Player.__index = Player
@@ -11,8 +12,7 @@ function Player.new(x, y)
     self.y = y
 
     self.speed = 200
-
-    self.scale = 4
+    self.scale = 2
     self.facing = 1
 
     self.playerImg = love.graphics.newImage("assets/sprites/soldier.png")
@@ -23,6 +23,9 @@ function Player.new(x, y)
     self.animation:createAnimation("idle", 0, 6, 0.7)
     self.animation:createAnimation("run", 10, 17, 1)
     self.animation:play("idle")
+
+    -- collision hitbox size and offset
+    self.hitbox = Hitbox.new(8, 16, 0, -1, self.scale)
 
     return self
 end
@@ -38,6 +41,16 @@ function Player:draw()
         self.facing,
         self.scale
     )
+    
+    -- draw hitbox rectangle when in debug mode
+    if debug == true then
+        local hb = self.hitbox:getHitbox(self.x, self.y)
+        love.graphics.setColor(1, 0, 0, 0.5)
+        love.graphics.rectangle("fill", hb.x, hb.y, hb.width, hb.height)
+        
+        -- reset color
+        love.graphics.setColor(1, 1, 1, 1)
+    end
 end
 
 -- Control player movement
@@ -77,3 +90,4 @@ function Player:movement(dt)
         self.animation:play("idle")
     end
 end
+
