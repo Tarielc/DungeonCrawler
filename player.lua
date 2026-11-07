@@ -15,26 +15,24 @@ function Player.new(x, y)
     self.scale = 4
     self.facing = 1
 
-    self.idleImg = love.graphics.newImage("assets/sprites/knight_idle_6s.png")
-    self.runImg = love.graphics.newImage("assets/sprites/knight_run_6s.png")
+    self.playerImg = love.graphics.newImage("assets/sprites/knight_spritesheet.png")
 
-    self.animations = {
-        idle = Animation.new(self.idleImg, 16, 16, 0.7),
-        run = Animation.new(self.runImg, 16, 16, 0.7),
-    }
-    self.currentAnim = self.animations.idle
+    -- create animation controller
+    self.animation = Animation.new(self.playerImg, 6, 2)
+    self.animation:createAnimation("idle", 0, 6, 0.7)
+    self.animation:createAnimation("run", 7, 12, 1)
+    self.animation:play("idle")
 
     return self
 end
 
-
 function Player:update(dt)
-    self.currentAnim:update(dt)
+    self.animation:update(dt)
     self:movement(dt)
 end
 
 function Player:draw()
-    self.currentAnim:draw(
+    self.animation:draw(
         self.x, self.y,
         self.facing,
         self.scale
@@ -63,10 +61,11 @@ function Player:movement(dt)
     local direction = math.atan2(move_v, move_h)
 
     if move_v ~= 0 or move_h ~= 0 then
-        self.currentAnim = self.animations.run
+        self.animation:play("run")
+        --print("dir: ", math.deg(direction))    
         self.y = self.y + (math.sin(direction) * self.speed * dt)
         self.x = self.x + (math.cos(direction) * self.speed * dt)
     else
-        self.currentAnim = self.animations.idle
+        self.animation:play("idle")
     end
 end
