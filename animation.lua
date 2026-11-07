@@ -19,6 +19,7 @@ function Animation.new(image, horizontal_frame_count, vertical_frame_count)
     
     self.currentTime = 0
     self.currentAnim = nil
+    self.previousAnim = nil
 
     return self
 end
@@ -39,7 +40,11 @@ function Animation:createAnimation(animationKey, startFrame, endFrame, duration)
 end
 
 function Animation:play(animationKey)
+    self.previousAnim = self.currentAnim
     self.currentAnim = self.animations[animationKey]
+    if self.previousAnim ~= self.currentAnim then
+        self.currentTime = 0
+    end
 end
 
 function Animation:update(dt)
