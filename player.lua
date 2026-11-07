@@ -15,12 +15,13 @@ function Player.new(x, y)
     self.scale = 4
     self.facing = 1
 
-    self.playerImg = love.graphics.newImage("assets/sprites/knight_spritesheet.png")
+    self.playerImg = love.graphics.newImage("assets/sprites/soldier.png")
 
     -- create animation controller
-    self.animation = Animation.new(self.playerImg, 6, 2)
+    self.animation = Animation.new(self.playerImg, 9, 7)
+    -- create idle, animations
     self.animation:createAnimation("idle", 0, 6, 0.7)
-    self.animation:createAnimation("run", 7, 12, 1)
+    self.animation:createAnimation("run", 10, 17, 1)
     self.animation:play("idle")
 
     return self
@@ -39,6 +40,7 @@ function Player:draw()
     )
 end
 
+-- Control player movement
 function Player:movement(dt)
     local move_h = 0
     local move_v = 0
@@ -61,11 +63,17 @@ function Player:movement(dt)
     local direction = math.atan2(move_v, move_h)
 
     if move_v ~= 0 or move_h ~= 0 then
+        -- play animation
         self.animation:play("run")
-        --print("dir: ", math.deg(direction))    
+        -- set facing direction
+        if move_h ~= 0 then
+            self.facing = (move_h > 0) and 1 or -1
+        end
+        -- apply normalized movement speed
         self.y = self.y + (math.sin(direction) * self.speed * dt)
         self.x = self.x + (math.cos(direction) * self.speed * dt)
     else
+        -- if no movement input, play idle animation
         self.animation:play("idle")
     end
 end
