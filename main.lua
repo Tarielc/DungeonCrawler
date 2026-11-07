@@ -6,6 +6,9 @@ require "collisionManager"
 -- used to display hitboxes, when true
 debug = true
 
+-- score/coin counter
+coinCounter = 0 
+
 function love.load()
     -- for pixel art game, we want to use nearest neighbor filter
     love.graphics.setDefaultFilter("nearest", "nearest")
@@ -17,20 +20,25 @@ function love.load()
     player = Player.new(300, 400)
     table.insert(physical_objects, player)
 
-    coin = Coin.new(400, 500)
-    table.insert(physical_objects, coin)
-
-    collisionManager = CollisionManager.new()
-    local funcToCall = function()
-        coin.animation:play("collect")
-    end
+    local coin1 = Coin.new(400, 500)
+    table.insert(physical_objects, coin1)
+    local coin2 = Coin.new(880, 520)
+    table.insert(physical_objects, coin2)
     
-    collisionManager:addCollision(player, coin, funcToCall)
+    collisionManager = CollisionManager.new()
+    collisionManager:addCollision(player, coin1, function() collectCoin(coin1) end, true)
+    collisionManager:addCollision(player, coin2, function() collectCoin(coin2) end, true)
 end
 
 function love.update(dt)
-    for _, object in ipairs(physical_objects) do
+    for i = #physical_objects, 1, -1 do
+        local object = physical_objects[i]
         object:update(dt)
+
+        if object.destroyed then
+            object:destroy()
+            table.remove(physical_objects, i)
+        end
     end
     map:update(dt)
     collisionManager:update(dt)
@@ -39,10 +47,12 @@ end
 function love.draw()
     map:draw()
 
-    for _, object in ipairs(physical_objects) do
-        object:draw()
+    for i = #physical_objects, 1, -1 do
+        physical_objects[i]:draw()
     end
 
+    -- coin counter
+    love.graphics.print("Coins: " .. coinCounter, 10, 10)
 end
 
 -- draw hitbox rectangle when debug mode on
@@ -54,4 +64,10 @@ function drawHitbox(hb, color)
         -- reset color
         love.graphics.setColor(1, 1, 1, 1)
     end
+end
+
+-- collect coin
+function collectCoin(coin)
+    coin:collect()
+    coinCounter = coinCounter + 1
 end

@@ -11,12 +11,16 @@ function CollisionManager.new()
 end
 
 function CollisionManager:update(dt)
-    for _, c in ipairs(self.collisions) do
+    for i = #self.collisions, 1, -1 do
+        local c = self.collisions[i]
         local hitboxA = c.objectA:getHitbox()
         local hitboxB = c.objectB:getHitbox()
         local doesCollide = self:CheckCollision(hitboxA, hitboxB)
         if doesCollide then
             c.callback()
+            if c.once then
+                table.remove(self.collisions, i)
+            end
         end
     end
 end
@@ -43,11 +47,12 @@ function CollisionManager:CheckCollision(obj1, obj2)
     return doesCollide
 end
 
-function CollisionManager:addCollision(objectA, objectB, callback)
+function CollisionManager:addCollision(objectA, objectB, callback, once)
     local collision = {
         objectA = objectA,
         objectB = objectB,
-        callback = callback
+        callback = callback,
+        once = once or false
     }
 
     table.insert(self.collisions, collision)
