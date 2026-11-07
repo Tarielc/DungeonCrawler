@@ -1,6 +1,6 @@
-require "CONSTANTS"
-require "animation"
-require "hitbox"
+require "src.CONSTANTS"
+require "src.animation"
+require "src.hitbox"
 
 Orc = {}
 Orc.__index = Orc

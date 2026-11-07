@@ -27,8 +27,8 @@ end
 function Animation:createAnimation(animationKey, startFrame, endFrame, duration)
     local animation = {}
     local animationQuads = {}
-    for i = startFrame, endFrame do
-        table.insert(animationQuads, self.quads[i])
+    for i = 0, endFrame - startFrame do
+        animationQuads[i] = startFrame + i
     end
 
     animation = {
@@ -62,11 +62,12 @@ function Animation:draw(x, y, facing, scale)
         return
     end
 
-    local frame = math.floor(self.currentTime / self.currentAnim.duration * #self.currentAnim.quads) + 1
-    frame = math.min(frame, #self.currentAnim.quads)
+    local currentAnimFrame = math.floor(self.currentTime / self.currentAnim.duration * #self.currentAnim.quads) + 1
+    currentAnimFrame = math.min(currentAnimFrame, #self.currentAnim.quads)
+    local globalQuadsFrame = self.currentAnim.quads[currentAnimFrame]
 
     love.graphics.draw(
-        self.spriteSheet, self.currentAnim.quads[frame],
+        self.spriteSheet, self.quads[globalQuadsFrame],
         x, y,
         0,
         (scale * facing), scale,

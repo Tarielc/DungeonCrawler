@@ -1,11 +1,11 @@
-require "map"
-require "player"
-require "coin"
-require "collisionManager"
-require "orc"
+require "src.map"
+require "src.entities.player"
+require "src.entities.coin"
+require "src.collisionManager"
+require "src.entities.orc"
 
 -- used to display hitboxes, when true
-debug = true
+debug = false
 
 -- score/coin counter
 coinCounter = 0 

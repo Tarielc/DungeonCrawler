@@ -1,6 +1,6 @@
-require "CONSTANTS"
-require "animation"
-require "hitbox"
+require "src.CONSTANTS"
+require "src.animation"
+require "src.hitbox"
 
 Coin = {}
 Coin.__index = Coin

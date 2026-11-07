@@ -1,6 +1,6 @@
-require "CONSTANTS"
-require "animation"
-require "hitbox"
+require "src.CONSTANTS"
+require "src.animation"
+require "src.hitbox"
 
 Player = {}
 Player.__index = Player
@@ -23,7 +23,7 @@ function Player.new(x, y)
     -- create animation controller
     self.animation = Animation.new(self.playerImg, 9, 7)
     -- create idle, animations
-    self.animation:createAnimation("idle", 0, 6, 0.7)
+    self.animation:createAnimation("idle", 1, 6, 0.7)
     self.animation:createAnimation("run", 10, 17, 1)
     self.animation:play("idle")
 
@@ -52,6 +52,8 @@ function Player:draw()
         self.facing,
         self.scale
     )
+
+    love.graphics.setColor(1, 1, 1, 1)
     
     drawHitbox(self:getHitbox(), RED)
 end
