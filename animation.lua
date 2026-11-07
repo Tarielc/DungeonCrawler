@@ -21,3 +21,24 @@ function Animation.new(image, frame_width, frame_height, duration)
 
     return self
 end
+
+function Animation:update(dt)
+    self.currentTime = self.currentTime + dt
+    if self.currentTime >= self.duration then
+        self.currentTime = self.currentTime - self.duration
+    end
+end
+
+function Animation:draw(x, y, facing, scale)
+    local frame = math.floor(self.currentTime / self.duration * #self.quads) + 1
+    frame = math.min(frame, #self.quads)
+
+    love.graphics.draw(
+        self.spriteSheet, self.quads[frame],
+        x, y,
+        0,
+        (scale * facing), scale,
+        self.frame_width / 2, self.frame_height / 2
+    )
+end
+

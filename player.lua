@@ -24,23 +24,13 @@ end
 
 
 function Player:update(dt)
-    local anim = self.idleAnim
-    anim.currentTime = anim.currentTime + dt
-    if anim.currentTime >= anim.duration then
-        anim.currentTime = anim.currentTime - anim.duration
-    end
+    self.idleAnim:update(dt)
 end
 
 function Player:draw()
-    local anim = self.idleAnim
-    local frame = math.floor(anim.currentTime / anim.duration * #anim.quads) + 1
-    frame = math.min(frame, #anim.quads)
-
-    love.graphics.draw(
-        anim.spriteSheet, anim.quads[frame],
+    self.idleAnim:draw(
         self.x, self.y,
-        0,
-        (self.scale * self.facing), self.scale,
-        anim.frame_width / 2, anim.frame_height / 2
+        self.facing,
+        self.scale
     )
 end
