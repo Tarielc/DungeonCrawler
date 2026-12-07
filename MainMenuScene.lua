@@ -1,20 +1,23 @@
-MainMenu = {}
-MainMenu.__index = MainMenu
+local Resources = require "resources"
 
-function MainMenu.new()
+MainMenuScene = {}
+MainMenuScene.__index = MainMenuScene
+
+
+function MainMenuScene.new()
     local self = {}
-    setmetatable(self, MainMenu)
+    setmetatable(self, MainMenuScene)
 
     self:load()
 
     return self
 end
 
-function MainMenu:load()
+function MainMenuScene:load()
 
     main_menu = {
-        {label="Continue", event= function() CurrentScene = GameRunner.new() end},
-        {label="New Game", event= function() end},
+        -- {label="Continue", event= function() end},
+        {label="New Game", event= function() NextSceneId = "GameScene" end},
         {label="Settings", event= function() self.curr_page = settings_menu end},
         {label="Exit", event= function() love.event.quit() end}
     }
@@ -35,20 +38,13 @@ function MainMenu:load()
     self.menu_color = {0.8, 0.8, 0.2}
     self.menu_select_color = {1, 1, 1}
 
-    self.metamorphous_font = love.graphics.newFont("assets/fonts/CinzelDecorative-Regular.ttf", 32)
-
     self.gap = 60
     self.x_margin = 140
 
     self.curr_option = 1
 end
 
-
-function MainMenu:update(dt)
-    
-end
-
-function MainMenu:draw()
+function MainMenuScene:draw()
     for i=1, #self.curr_page do
         local item = self.curr_page[i]
         local curr_y = self.start_y + (i-1) * self.gap
@@ -59,7 +55,7 @@ function MainMenu:draw()
             love.graphics.setColor(self.menu_color)
         end
         
-        love.graphics.setFont(self.metamorphous_font)
+        love.graphics.setFont(Resources.fonts.menuFont)
 
         local add = ""
         if item.val ~= nil then
@@ -76,7 +72,7 @@ function MainMenu:draw()
     end
 end
 
-function MainMenu:keypressed(key)
+function MainMenuScene:keypressed(key)
     if key == "up" or key == "w" then
         self.curr_option = self.curr_option - 1
     elseif key == "down" or key == "s" then
@@ -95,3 +91,5 @@ function MainMenu:keypressed(key)
         self.curr_option = 1
     end
 end
+
+return MainMenuScene

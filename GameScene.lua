@@ -4,13 +4,13 @@ require "src.entities.coin"
 require "src.collisionManager"
 require "src.entities.orc"
 
-GameRunner = {}
-GameRunner.__index = GameRunner
+GameScene = {}
+GameScene.__index = GameScene
 
-function GameRunner.new(debug)
+function GameScene.new(debug)
 
     local self = {}
-    setmetatable(self, GameRunner)
+    setmetatable(self, GameScene)
 
     self:load()
     self.debug = debug
@@ -21,7 +21,7 @@ end
 -- used to display hitboxes, when true
 -- score/coin counter
 
-function GameRunner:load()
+function GameScene:load()
     -- for pixel art game, we want to use nearest neighbor filter
     love.graphics.setDefaultFilter("nearest", "nearest")
 
@@ -47,7 +47,7 @@ function GameRunner:load()
     self.collisionManager:addCollision(self.player, orc, function() self.player:flashDamage() end, false)
 end
 
-function GameRunner:update(dt)
+function GameScene:update(dt)
     for i = #self.entities, 1, -1 do
         local object = self.entities[i]
         object:update(dt, self.map)
@@ -61,7 +61,7 @@ function GameRunner:update(dt)
     self.collisionManager:update(dt)
 end
 
-function GameRunner:draw()
+function GameScene:draw()
     self.map:draw()
 
     for i = #self.entities, 1, -1 do
@@ -82,21 +82,23 @@ function GameRunner:draw()
     end
 end
 
-function GameRunner:drawHitbox(hb)
+function GameScene:drawHitbox(hb)
     love.graphics.setColor(hb.color)
     love.graphics.rectangle("fill", hb.x, hb.y, hb.width, hb.height)
     love.graphics.setColor(WHITE)
 end
 
 -- collect coin
-function GameRunner:collectCoin(coin)
+function GameScene:collectCoin(coin)
     coin:collect()
     self.coinCounter = self.coinCounter + 1
 end
 
-function GameRunner:keypressed(key)
+function GameScene:keypressed(key)
     if key == "escape" then
-        CurrentScene = MainMenu.new()
+        NextSceneId = "MainMenuScene"
     end
 
 end
+
+return GameScene
