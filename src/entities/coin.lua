@@ -24,7 +24,7 @@ function Coin.new(x, y)
     self.animation:createAnimation("collect", 9, 16, self.collectTimer)
     self.animation:play("idle")
 
-    self.hitbox = Hitbox.new(8, 8, 0, -2, self.scale)
+    self.hitbox = Hitbox.new(8, 8, 0, -2, self.scale, GREEN)
 
     return self
 end
@@ -46,8 +46,6 @@ function Coin:draw()
         1,
         self.scale
     )
-
-    drawHitbox(self:getHitbox(), GREEN)
 end
 
 function Coin:getHitbox()

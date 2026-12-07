@@ -32,7 +32,7 @@ function Orc.new(x, y)
     self.animation:play("idle")
 
     -- collision hitbox size and offset
-    self.hitbox = Hitbox.new(8, 16, 0, -1, self.scale)
+    self.hitbox = Hitbox.new(8, 16, 0, -1, self.scale, BLUE)
 
     return self
 end
@@ -48,8 +48,6 @@ function Orc:draw()
         self.facing,
         self.scale
     )
-    
-    drawHitbox(self:getHitbox(), BLUE)
 end
 
 -- Control player movement

@@ -5,7 +5,7 @@ require "src.collisionManager"
 require "src.entities.orc"
 
 -- used to display hitboxes, when true
-debug = false
+local debug = true
 
 -- score/coin counter
 coinCounter = 0 
@@ -16,18 +16,18 @@ function love.load()
 
     map = Map.new()
 
-    physical_objects = {}
+    entities = {}
     
     player = Player.new(300, 400)
-    table.insert(physical_objects, player)
+    table.insert(entities, player)
 
     local coin1 = Coin.new(400, 500)
-    table.insert(physical_objects, coin1)
+    table.insert(entities, coin1)
     local coin2 = Coin.new(880, 520)
-    table.insert(physical_objects, coin2)
+    table.insert(entities, coin2)
 
     local orc = Orc.new(600, 140)
-    table.insert(physical_objects, orc)
+    table.insert(entities, orc)
     
     collisionManager = CollisionManager.new()
 
@@ -37,13 +37,13 @@ function love.load()
 end
 
 function love.update(dt)
-    for i = #physical_objects, 1, -1 do
-        local object = physical_objects[i]
+    for i = #entities, 1, -1 do
+        local object = entities[i]
         object:update(dt, map)
 
         if object.destroyed then
             object:destroy()
-            table.remove(physical_objects, i)
+            table.remove(entities, i)
         end
     end
     map:update(dt)
@@ -53,24 +53,28 @@ end
 function love.draw()
     map:draw()
 
-    for i = #physical_objects, 1, -1 do
-        physical_objects[i]:draw()
+    for i = #entities, 1, -1 do
+        entities[i]:draw()
     end
 
     -- coin counter
     love.graphics.print("Coins: " .. coinCounter, 10, 10)
-end
-
--- draw hitbox rectangle when debug mode on
-function drawHitbox(hb, color)
+    
     if debug == true then
-        love.graphics.setColor(color)
-        love.graphics.rectangle("fill", hb.x, hb.y, hb.width, hb.height)
-        
-        -- reset color
-        love.graphics.setColor(1, 1, 1, 1)
+        for _, entity in ipairs(entities) do
+            if entity.hitbox then
+                drawHitbox(entity:getHitbox())
+            end
+        end
     end
 end
+
+function drawHitbox(hb)
+    love.graphics.setColor(hb.color)
+    love.graphics.rectangle("fill", hb.x, hb.y, hb.width, hb.height)
+    love.graphics.setColor(WHITE)
+end
+
 
 -- collect coin
 function collectCoin(coin)

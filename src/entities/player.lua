@@ -28,7 +28,7 @@ function Player.new(x, y)
     self.animation:play("idle")
 
     -- collision hitbox size and offset
-    self.hitbox = Hitbox.new(8, 16, 0, -1, self.scale)
+    self.hitbox = Hitbox.new(8, 16, 0, -1, self.scale, RED)
 
     return self
 end
@@ -54,9 +54,8 @@ function Player:draw()
     )
 
     love.graphics.setColor(1, 1, 1, 1)
-    
-    drawHitbox(self:getHitbox(), RED)
 end
+
 
 -- Control player movement
 function Player:movement(dt, map)
