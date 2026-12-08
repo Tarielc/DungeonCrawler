@@ -2,19 +2,28 @@ require "MainMenuScene"
 require "GameScene"
 local Resources = require "resources"
 
+local function executeResourceCallback(callbackFunction)
+    assert(
+    type(callbackFunction) == "function",
+    "[ResourceManager] Invalid load/unload function.")
+    return callbackFunction()
+end
+
 local Scenes = {
     MainMenuScene = {
         name = "MainMenu",
         createScene = MainMenuScene.new,
-        loadSceneResources = function() Resources.loadMenu() end,
-        unloadSceneResources = function() Resources.unloadMenu() end,
     },
     GameScene = {
         name = "MainMenu",
         createScene = GameScene.new,
-        loadSceneResources = function() Resources.loadGame()  end,
-        unloadSceneResources = function() Resources.unloadGame() end,
+        loadSceneResources = function() executeResourceCallback(Resources.loadGame)  end,
+        unloadSceneResources = function() executeResourceCallback(Resources.unloadGame) end,
     },
+    SettingsScene = {
+        name = "SettingScene",
+        createScene = GameScene.new
+    }
 }
 
 return Scenes

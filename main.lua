@@ -26,14 +26,27 @@ function love.update(dt)
     -- change the scene, if necessary
     if NextSceneId ~= CurrentSceneId  then
         -- release resources of current scene they aren't needed anymore
-        if CurrentScene ~= nil and Scenes[CurrentSceneId].unloadSceneResources then
-            Scenes[CurrentSceneId].unloadSceneResources()
+        if CurrentScene then
+            -- resources only used in the current scene
+            if CurrentScene.destroy then
+                CurrentScene:destroy()
+            end
+            -- shared resources across different classes
+            if Scenes[CurrentSceneId].unloadSceneResources then
+                Scenes[CurrentSceneId].unloadSceneResources()
+            end
         end
+
+        -- load needed resources for the scene
         CurrentSceneId = NextSceneId
-        Scenes[CurrentSceneId].loadSceneResources()
+        if Scenes[CurrentSceneId].loadSceneResources then
+            Scenes[CurrentSceneId].loadSceneResources()
+        end
+        
+        -- create a scene
         CurrentScene = Scenes[CurrentSceneId].createScene()
+        assert(CurrentScene, "[SceneManager] Something went wrong while create CurrentScene")
     end
-    assert(CurrentScene, "[SceneManager] Something went wrong while create CurrentScene")
 
     -- update current scene
     if CurrentScene.update then
