@@ -3,7 +3,8 @@ local Resources = {
     images = {},
     sprites = {},
     sounds = {},
-    music = {}
+    music = {},
+    cursors = {}
 }
 
 function Resources.loadPersistent()
@@ -11,7 +12,7 @@ function Resources.loadPersistent()
     Resources.fonts.menuFont = love.graphics.newFont(
         "assets/fonts/CinzelDecorative-Bold.ttf", 32
     )
-    
+    Resources.cursors.HandCursor = love.mouse.getSystemCursor("hand")
 end
 
 function Resources.loadGame()

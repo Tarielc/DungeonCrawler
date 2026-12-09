@@ -1,3 +1,4 @@
+require "Button"
 local Resources = require "resources"
 
 MainMenuScene = {}
@@ -16,6 +17,7 @@ end
 function MainMenuScene:load()
     self.menuBackground = love.graphics.newImage("assets/menu/background.png")
     self.logo =  love.graphics.newImage("assets/menu/logo.png")
+    self.socialIcon = love.graphics.newImage("assets/menu/socialIcon.png")
 
     self.main_menu = {
         -- {label="Continue", event= function() end},
@@ -24,24 +26,40 @@ function MainMenuScene:load()
         {label="Exit", event= function() love.event.quit() end}
     }
 
+    self.buttons = {}
+
     self.menu_color = {0.9, 0.9, 0.9, 1}
     self.menu_select_color = {0.8275, 0.6863, 0.2157}
 
+    self.marginX = 20
+    self.marginY = 20
     self.gapY = 60
     self.textMaxWidthX = 140
 
     self.curr_option = 1
 
-    self.logoStartX = WindowWidth * 0.079
-    self.logoStartY = WindowHeight * 0.25
+    self.logoStartX = self.marginX + WindowWidth * 0.079
+    self.logoStartY = self.marginY + WindowHeight * 0.25
     self.menuStartX = self.logoStartX + self.logo:getWidth() / 2
-    self.menuStartY =self.logoStartY + self.logo:getHeight() + self.gapY - 20
-end
+    self.menuStartY = self.logoStartY + self.logo:getHeight() + self.gapY - 20
 
-function MainMenuScene:draw()
-    -- draw images
-    love.graphics.draw(self.menuBackground, 0, 0, 0, 0.9)
-    love.graphics.draw(self.logo, self.logoStartX, self.logoStartY, 0)
+    local socialX = WindowWidth - self.marginX - self.socialIcon:getWidth()
+    local socialY = self.marginY
+    self.socialUrl = "https://github.com/Tarielc/DungeonCrawler"
+
+    table.insert(self.buttons, Button.new(
+        socialX, socialY, self.socialIcon:getWidth(), self.socialIcon:getHeight(),
+        function(button) love.system.openURL(self.socialUrl) end,
+        function(button)
+            local box = button.clickBox
+            love.graphics.draw(self.socialIcon, box.x, box.y)
+            love.graphics.setColor(1, 1, 1, 1)
+        end,
+        function(button)
+            love.graphics.setColor(1, 1, 1, button.hovered and 1 or 0.7)
+        end
+    ))
+
 
     -- draw menu options
     for i, item in ipairs(self.main_menu) do
@@ -50,8 +68,37 @@ function MainMenuScene:draw()
         if item.val ~= nil then
             text = text .. " " .. tostring(item.val)
         end
+        
+        table.insert(self.buttons, Button.new(
+            self.menuStartX - Resources.fonts.menuFont:getWidth(text), currY, Resources.fonts.menuFont:getWidth(text) * 2, Resources.fonts.menuFont:getHeight(),
+            item.event,
+            function(button) self:drawMenuItem(text, self.menuStartX, currY, self.curr_option == i or button.hovered) end,
+            nil
+        ))
+    end
+end
 
-        self:drawMenuItem(text, self.menuStartX, currY, self.curr_option == i)
+function MainMenuScene:update(dt)
+    local anyHovered = false
+    for _, button in ipairs(self.buttons) do
+        button:update(dt)
+        anyHovered = anyHovered or button.hovered
+    end
+    if self.handCursorActive ~= anyHovered then
+        love.mouse.setCursor(anyHovered and Resources.cursors.HandCursor or nil)
+        self.handCursorActive = anyHovered
+    end
+end
+
+function MainMenuScene:draw()
+    -- draw images
+    love.graphics.draw(self.menuBackground, 0, 0, 0, 0.9)
+    love.graphics.draw(self.logo, self.logoStartX, self.logoStartY)
+    love.graphics.setColor(1, 1, 1, self.socialHovered and 1 or 0.7)
+
+    -- to keep
+    for _, button in ipairs(self.buttons) do
+        button:draw()
     end
 end
 
@@ -148,9 +195,20 @@ function MainMenuScene:keypressed(key)
     end
 end
 
+function MainMenuScene:mousepressed(x, y, mouseButton)
+    for _, button in ipairs(self.buttons) do
+        button:mousepressed(x, y, mouseButton)
+    end
+end
+
 function MainMenuScene:destroy()
+    love.mouse.setCursor()
     self.menuBackground:release()
+    self.menuBackground = nil
     self.logo:release()
+    self.logo = nil
+    self.socialIcon:release()
+    self.socialIcon = nil
 end
 
 return MainMenuScene

@@ -3,17 +3,17 @@ require "src.entities.player"
 require "src.entities.coin"
 require "src.collisionManager"
 require "src.entities.orc"
+local CONFIG = require "gameConfig"
 
 GameScene = {}
 GameScene.__index = GameScene
 
-function GameScene.new(debug)
+function GameScene.new()
 
     local self = {}
     setmetatable(self, GameScene)
 
     self:load()
-    self.debug = debug
     self.coinCounter = 0
 
     return self
@@ -73,7 +73,7 @@ function GameScene:draw()
     
 
     -- only drawn if debug is true
-    if debug == true then
+    if CONFIG.debug == true then
         for _, entity in ipairs(self.entities) do
             if entity.hitbox then
                 self:drawHitbox(entity:getHitbox())

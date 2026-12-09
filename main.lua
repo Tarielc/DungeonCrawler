@@ -16,11 +16,6 @@ end
 
 function love.update(dt)
     -- make sure provied NextSceneId is valid
-    -- if not Scenes[NextSceneId] then
-    --     error("Invalid NextSceneId: " .. tostring(NextSceneId))
-    --     love.system.quit()
-    --     return
-    -- end
     assert(Scenes[NextSceneId], "[SceneManager] Invalid NextSceneId: " .. tostring(NextSceneId))
 
     -- change the scene, if necessary
@@ -63,5 +58,11 @@ end
 function love.keypressed(key)
     if CurrentScene.keypressed then
         CurrentScene:keypressed(key)
+    end
+end
+
+function love.mousepressed(x, y, button)
+    if CurrentScene.mousepressed then
+        CurrentScene:mousepressed(x, y, button)
     end
 end
