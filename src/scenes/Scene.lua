@@ -29,11 +29,6 @@ function Scene:draw()
     if self.currHud then
         self.currHud:draw()
     end
-
-    if CONFIG.debug then
-        love.graphics.setColor(1, 1, 1, 1)
-        love.graphics.print("Scene: " .. self.sceneIndex, CONFIG.sceneX, CONFIG.sceneY)
-    end
 end
 
 function Scene:keypressed(key)

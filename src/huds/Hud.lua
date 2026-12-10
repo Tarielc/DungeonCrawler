@@ -51,11 +51,6 @@ function Hud:draw()
     for _, button in ipairs(self.buttons) do
         button:draw()
     end
-
-    if(CONFIG.debug) then
-        love.graphics.setColor(1, 1, 1, 1)
-        love.graphics.print("Hud: "..self.hudIndex, CONFIG.hudX, CONFIG.hudY)
-    end
 end
 
 function Hud:keypressed(key)

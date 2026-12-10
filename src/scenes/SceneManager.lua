@@ -1,5 +1,6 @@
-local RESOURCES = require "RESOURCES"
 local Scenes = require "src.scenes.SCENES"
+local AudioManager = require "src.systems.AudioManager"
+local CONFIG = require "CONFIG"
 
 local SceneManager = {}
 SceneManager.__index = SceneManager
@@ -15,24 +16,56 @@ function SceneManager:load()
     self.currentSceneId = nil
     self.nextSceneId = nil
 
+    self.audioManager = AudioManager.new()
+    
     self:switchTo("MainMenuScene")
-end
-
-function SceneManager:loadMusics(musics)
-    for _, music in ipairs(musics) do
-        table.insert(self.musics, music)
-    end
 end
 
 function SceneManager:update(dt)
     if self.currentScene and self.currentScene.update then
         self.currentScene:update(dt)
     end
+    self.audioManager:update(dt)
+   
 end
 
 function SceneManager:draw()
     if self.currentScene and self.currentScene.draw then
         self.currentScene:draw()
+    end
+
+    self:drawDebug()
+end
+
+function SceneManager:drawDebug()
+    if CONFIG.debug then
+        love.graphics.push("all")
+
+        love.graphics.setColor(0,0,0,0.7)
+        love.graphics.rectangle("fill", 20, 20, 200, 60)
+        love.graphics.setColor(1,1,1,1)
+        local i = 0
+        local debugData = {
+            Scene = self.currentSceneId,
+            Hud = self.currentScene.currHudIndex,
+            Music = tostring(self.audioManager.currMusicName or nil)
+        }
+        for key, value in pairs(debugData) do
+            i = i + 1
+            love.graphics.print(
+                key,
+                CONFIG.keyX,
+                CONFIG.textY + i*CONFIG.gapY
+            )
+            love.graphics.print(
+                ": "..(value or "Nil"),
+                CONFIG.valueX,
+                CONFIG.textY + i*CONFIG.gapY
+            )
+        end
+
+
+        love.graphics.pop("")
     end
 end
 

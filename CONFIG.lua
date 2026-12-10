@@ -1,9 +1,15 @@
 local CONFIG = {
-    debug = false,
-    sceneX = 20,
-    sceneY = 15,
-    hudX = 20,
-    hudY = 30,
+    debug = true,
+
+    boxX = 15,
+    boxY = 15,
+    rectW = 320,
+    rectH = 60,
+
+    keyX = 30,
+    valueX = 80,
+    textY = 12,
+    gapY = 16,
 }
 
 return CONFIG
