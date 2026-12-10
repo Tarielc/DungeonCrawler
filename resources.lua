@@ -1,4 +1,4 @@
-local Resources = {
+local RESOURCES = {
     fonts = {},
     images = {},
     sprites = {},
@@ -7,28 +7,28 @@ local Resources = {
     cursors = {}
 }
 
-function Resources.loadPersistent()
+function RESOURCES.loadPersistent()
 
-    Resources.fonts.menuFont = love.graphics.newFont(
+    RESOURCES.fonts.menuFont = love.graphics.newFont(
         "assets/fonts/CinzelDecorative-Bold.ttf", 32
     )
-    Resources.fonts.largeFont = love.graphics.newFont(
+    RESOURCES.fonts.largeFont = love.graphics.newFont(
         "assets/fonts/CinzelDecorative-Bold.ttf", 64
     )
     
-    Resources.cursors.HandCursor = love.mouse.getSystemCursor("hand")
+    RESOURCES.cursors.HandCursor = love.mouse.getSystemCursor("hand")
 end
 
-function Resources.loadGame()
+function RESOURCES.loadGame()
     -- nothing yet
     return
 
 end
 
-function Resources.unloadGame()
+function RESOURCES.unloadGame()
     -- nothing yet
     return
 
 end
 
-return Resources
+return RESOURCES

@@ -1,5 +1,5 @@
-local huds = require "huds"
-local CONFIG = require "gameConfig"
+local huds = require "src.huds.HUDS"
+local CONFIG = require "CONFIG"
 
 local Scene = {}
 Scene.__index = Scene

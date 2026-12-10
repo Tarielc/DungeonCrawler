@@ -1,6 +1,6 @@
-local MainMenuScene = require "MainMenuScene"
-local GameScene = require "GameScene"
-local Resources = require "resources"
+local MainMenuScene = require "src.scenes.MainMenuScene"
+local GameScene = require "src.scenes.GameScene"
+local RESOURCES = require "RESOURCES"
 
 local function executeResourceCallback(callbackFunction)
     assert(
@@ -9,7 +9,7 @@ local function executeResourceCallback(callbackFunction)
     return callbackFunction()
 end
 
-local Scenes = {
+local SCENES = {
     MainMenuScene = {
         name = "MainMenu",
         createScene = MainMenuScene.new,
@@ -17,8 +17,8 @@ local Scenes = {
     GameScene = {
         name = "MainMenu",
         createScene = GameScene.new,
-        loadSceneResources = function() executeResourceCallback(Resources.loadGame)  end,
-        unloadSceneResources = function() executeResourceCallback(Resources.unloadGame) end,
+        loadSceneResources = function() executeResourceCallback(RESOURCES.loadGame)  end,
+        unloadSceneResources = function() executeResourceCallback(RESOURCES.unloadGame) end,
     },
     SettingsScene = {
         name = "SettingScene",
@@ -26,4 +26,4 @@ local Scenes = {
     }
 }
 
-return Scenes
+return SCENES

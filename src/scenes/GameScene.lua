@@ -3,10 +3,10 @@ require "src.entities.player"
 require "src.entities.coin"
 require "src.collisionManager"
 require "src.entities.orc"
-local CONFIG = require "gameConfig"
-local huds = require "huds"
+local CONFIG = require "CONFIG"
+local huds = require "src.huds.HUDS"
 
-local Scene = require "Scene"
+local Scene = require "src.scenes.Scene"
 local GameScene = setmetatable({}, {__index = Scene})
 GameScene.__index = GameScene
 

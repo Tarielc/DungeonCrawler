@@ -1,7 +1,7 @@
-require "Button"
-local Resources = require "resources"
+require "src.ui.Button"
+local RESOURCES = require "RESOURCES"
 
-local Hud = require "hud"
+local Hud = require "src.huds.Hud"
 local GameHud = setmetatable({}, {__index = Hud})
 GameHud.__index = GameHud
 
@@ -19,7 +19,7 @@ end
 
 function GameHud:load()
     self.pauseText = "PAUSED"
-    local largeFont = Resources.fonts.largeFont
+    local largeFont = RESOURCES.fonts.largeFont
     self.pauseStartX = WindowWidth / 2 - largeFont:getWidth(self.pauseText) / 2
     self.pauseStartY = WindowHeight * 0.125
     self.pauseTextMargin = 20
@@ -39,7 +39,7 @@ function GameHud:draw()
     love.graphics.setColor(0, 0, 0, 0.7)
     love.graphics.rectangle("fill", 0, 0, WindowWidth, WindowHeight)
 
-    love.graphics.setFont(Resources.fonts.largeFont)
+    love.graphics.setFont(RESOURCES.fonts.largeFont)
     
     love.graphics.setColor(0, 0, 0, 0.8)
     love.graphics.print(self.pauseText, self.pauseStartX + 3, self.pauseStartY + 3)

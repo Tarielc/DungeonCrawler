@@ -1,7 +1,6 @@
-require "Button"
-local Resources = require "resources"
+require "src.ui.Button"
 
-local Hud = require "hud"
+local Hud = require "src.huds.Hud"
 local MainMenuHud = setmetatable({}, {__index = Hud})
 MainMenuHud.__index = MainMenuHud
 

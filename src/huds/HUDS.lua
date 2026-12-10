@@ -1,8 +1,7 @@
-local SettingsHud = require "SettingsHud"
-local MainMenuHud = require "MainMenuHud"
-local GameHud = require "GameHud"
-local PauseHud = require "PauseHud"
-local Resources = require "resources"
+local SettingsHud = require "src.huds.SettingsHud"
+local MainMenuHud = require "src.huds.MainMenuHud"
+local GameHud = require "src.huds.GameHud"
+local PauseHud = require "src.huds.PauseHud"
 
 local function executeResourceCallback(callbackFunction)
     assert(

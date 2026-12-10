@@ -1,14 +1,14 @@
-require "GameScene"
-require "MainMenuScene"
-local Resources = require "resources"
-local Scenes = require "scenes"
+require "src.scenes.GameScene"
+require "src.scenes.MainMenuScene"
+local RESOURCES = require "RESOURCES"
+local Scenes = require "src.scenes.SCENES"
 
 NextSceneId = nil
 local CurrentSceneId = nil
 local CurrentScene = nil
 
 function love.load()
-    Resources:loadPersistent()
+    RESOURCES:loadPersistent()
     WindowWidth, WindowHeight = love.window.getMode()
     -- starting scene is a main menu
     NextSceneId = "MainMenuScene"

@@ -1,5 +1,5 @@
-local Resources = require "resources"
-local CONFIG = require "gameConfig"
+local RESOURCES = require "RESOURCES"
+local CONFIG = require "CONFIG"
 
 local Hud = {}
 Hud.__index = Hud
@@ -37,7 +37,7 @@ function Hud:update()
         anyHovered = anyHovered or button.hovered
     end
     if self.handCursorActive ~= anyHovered then
-        love.mouse.setCursor(anyHovered and Resources.cursors.HandCursor or nil)
+        love.mouse.setCursor(anyHovered and RESOURCES.cursors.HandCursor or nil)
         self.handCursorActive = anyHovered
     end
 end
@@ -100,7 +100,7 @@ function Hud:menuNavigationToButtons(x, y)
         end
         
         table.insert(self.buttons, Button.new(
-            startX - Resources.fonts.menuFont:getWidth(text), currY, Resources.fonts.menuFont:getWidth(text) * 2, Resources.fonts.menuFont:getHeight(),
+            startX - RESOURCES.fonts.menuFont:getWidth(text), currY, RESOURCES.fonts.menuFont:getWidth(text) * 2, RESOURCES.fonts.menuFont:getHeight(),
             item.event,
             function(button) self:drawMenuItem(text, startX, currY, self.curr_option == i or button.hovered) end,
             nil
@@ -113,7 +113,7 @@ end
 function Hud:drawMenuItem(text, x, y, selected)
     love.graphics.push("all")
     
-    local font = Resources.fonts.menuFont
+    local font = RESOURCES.fonts.menuFont
     love.graphics.setFont(font)
 
     local textWidth = font:getWidth(text)

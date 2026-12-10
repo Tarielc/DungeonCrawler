@@ -1,4 +1,4 @@
-local CONFIG = require "gameConfig"
+local CONFIG = require "CONFIG"
 Button = {}
 Button.__index = Button
 
