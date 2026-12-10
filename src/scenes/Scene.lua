@@ -66,7 +66,9 @@ function Scene:destroy()
 end
 
 function Scene:prevHud()
-    self:openHud(self.prevHudIndex)
+    if self.prevHudIndex ~= nil then
+        self:openHud(self.prevHudIndex)
+    end
 end
 
 return Scene

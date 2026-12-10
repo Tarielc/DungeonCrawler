@@ -20,10 +20,10 @@ function SettingsHud:load()
     --- NAVIGATION ITEMS OF THE PAGE
     self.menu_navigation = {
         -- {label="Continue", event= function() end},
-        {label="Display Size", event= function()  end},
-        {label="Sound", event= function()  end},
-        {label="Music", event= function()  end},
-        {label="Back", event= function() self.parentScene:prevHud() end}
+        {label="Display Size", event = nil},
+        {label="Sound", event = nil},
+        {label="Music", event = nil},
+        {label="Back", event = function() self.parentScene:prevHud() end}
     }
     self:menuNavigationToButtons()
 end
@@ -33,14 +33,6 @@ function SettingsHud:draw()
     love.graphics.rectangle("fill", 0, 0, WindowWidth, WindowHeight)
     love.graphics.setColor(1, 1, 1, 1)
     Hud.draw(self)
-end
-
-function SettingsHud:keypressed(key)
-    if key == "escape" then
-        self.parentScene:prevHud()
-    else
-        Hud.keypressed(self, key)
-    end
 end
 
 return SettingsHud

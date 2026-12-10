@@ -1,4 +1,6 @@
 local CONFIG = require "CONFIG"
+local EVENTS   = require "src.systems.EVENTS"
+local EventBus = require "src.systems.EventBus"
 Button = {}
 Button.__index = Button
 
@@ -50,6 +52,19 @@ end
 
 function Button:mousepressed(mouseX, mouseY, mouseButton)
     if mouseButton == 1 and self:isMouseOverClickBox(mouseX, mouseY) then
-        self.onClick(self)
+        self:click()
     end
+end
+
+function Button:hover()
+    self.hovered = true
+end
+function Button:click(button)
+    local clickable = false
+    if self.onClick then
+        clickable = true
+        self.onClick(button or self)
+    end
+
+    EventBus.emit(EVENTS.buttonClick, clickable)
 end

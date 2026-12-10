@@ -25,12 +25,12 @@ function GameHud:draw()
     Hud.draw(self)
 end
 
-function GameHud:keypressed(key)
-    if key == "escape" then
-        self.parentScene:togglePause()
-    else
-        Hud.keypressed(self, key)
-    end
-end
+-- function GameHud:keypressed(key)
+--     if key == "escape" then
+--         self.parentScene:togglePause()
+--     else
+--         Hud.keypressed(self, key)
+--     end
+-- end
 
 return GameHud

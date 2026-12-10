@@ -19,6 +19,7 @@ function Hud:init(parentScene)
 
     self.curr_option = 1
     self.menu_navigation = {}
+    self.backButton = Button.new(0,0,0,0,function(button) self.parentScene:prevHud() end, nil, nil)
     self.buttons = {}
 
     self.menuTextColor = {0.9, 0.9, 0.9, 1}
@@ -54,13 +55,24 @@ function Hud:draw()
 end
 
 function Hud:keypressed(key)
+    
+    if key == "escape" then
+        if (self.hudIndex == "PauseHud" or self.hudIndex=="GameHud")
+            and self.parentScene.togglePause then
+            self.parentScene:togglePause()
+        else
+            self.backButton.click(self.backButton)
+        end
+        return
+    end
+    
     if #self.menu_navigation == 0 then return end
     if key == "up" or key == "w" then
         self.curr_option = self.curr_option - 1
     elseif key == "down" or key == "s" then
         self.curr_option = self.curr_option + 1
     elseif key == "return" then
-        self.menu_navigation[self.curr_option].event()
+        self.buttons[self.curr_option]:click()
         return
     end
 
@@ -69,6 +81,8 @@ function Hud:keypressed(key)
     elseif self.curr_option > #self.menu_navigation then
         self.curr_option = 1
     end
+
+    self.buttons[self.curr_option]:hover()
 end
 
 function Hud:mousepressed(x, y, mouseButton)

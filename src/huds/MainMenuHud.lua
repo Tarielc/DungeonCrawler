@@ -28,9 +28,10 @@ function MainMenuHud:load()
         -- {label="Continue", event= function() end},
         {label="New Game", event= function() SceneManager:switchTo("GameScene") end},
         {label="Settings",
-            event= function()
+            event = function()
                 self.parentScene:openHud("SettingsHud")
-                end},
+            end
+        },
         {label="Exit", event= function() love.event.quit() end}
     }
     self:menuNavigationToButtons(self.menuStartX, self.menuStartY)

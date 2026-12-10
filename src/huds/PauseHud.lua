@@ -58,12 +58,4 @@ function PauseHud:draw()
     Hud.draw(self)
 end
 
-function PauseHud:keypressed(key)
-    if key == "escape" then
-        self.parentScene:togglePause()
-    else
-        Hud.keypressed(self, key)
-    end
-end
-
 return PauseHud

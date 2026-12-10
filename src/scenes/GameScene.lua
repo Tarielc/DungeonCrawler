@@ -4,6 +4,8 @@ require "src.entities.coin"
 require "src.collisionManager"
 require "src.entities.orc"
 local CONFIG = require "CONFIG"
+local EventBus = require "src.systems.EventBus"
+local EVENTS = require "src.systems.EVENTS"
 
 local Scene = require "src.scenes.Scene"
 local GameScene = setmetatable({}, {__index = Scene})
@@ -26,6 +28,7 @@ end
 
 function GameScene:togglePause()
     self.isPaused = not self.isPaused
+    EventBus.emit(EVENTS.pauseToggle, self.isPause)
     if self.isPaused then
         self:openHud("PauseHud")
     else

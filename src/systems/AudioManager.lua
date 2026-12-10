@@ -1,5 +1,6 @@
 local Settings = require "Settings"
-local CONFIG   = require "CONFIG"
+local EVENTS   = require "src.systems.EVENTS"
+local EventBus = require "src.systems.EventBus"
 
 local AudioManager = {}
 AudioManager.__index = AudioManager
@@ -15,6 +16,36 @@ local MUSIC_LIST = {
         "Ambient 3.mp3"
     }
 }
+
+local SFX_LIST = {
+    ui = {
+        buttonClick = love.audio.newSource("assets/audio/sfx/ui/click-button.wav", "static"),
+        negativeButtonCLick = love.audio.newSource("assets/audio/sfx/ui/negative-button.wav", "static"),
+        pauseToggle = love.audio.newSource("assets/audio/sfx/ui/Swipe - 1.wav", "static")
+    }
+}
+
+function AudioManager:randomPitch()
+    local offset = (math.random(2) - 1) * (self.pitchVeer or 0.1)
+    return math.max(0.01, (self.pitch or 1.0) + offset)
+end
+
+function AudioManager:playSfx(source, pitch)
+    if not source then return end
+    local instance = source:clone()
+    instance:setPitch(pitch or self:randomPitch())
+    instance:play()
+end
+
+function AudioManager:registerSfxAudios()
+    EventBus.on(EVENTS.buttonClick, function(clickable)
+            local key = clickable and "buttonClick" or "negativeButtonCLick"
+            self:playSfx(SFX_LIST["ui"][key])
+        end)
+    EventBus.on(EVENTS.pauseToggle, function(isPaused)
+            self:playSfx(SFX_LIST["ui"]["pauseToggle"])
+        end)
+end
 
 function AudioManager.new()
     local self = setmetatable({}, AudioManager)
@@ -32,6 +63,11 @@ function AudioManager:load()
     
     self.fadeDuration = 1.0
     self.fadingTracks = {}
+
+    self.pitch = 1.0
+    self.pitchVeer = 0.1
+
+    self:registerSfxAudios()
 end
 
 function AudioManager:update(dt)
