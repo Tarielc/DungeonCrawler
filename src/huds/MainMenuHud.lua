@@ -26,7 +26,7 @@ function MainMenuHud:load()
     self.menuStartY = self.logoStartY + self.logo:getHeight() + self.gapY - 20
     self.menu_navigation = {
         -- {label="Continue", event= function() end},
-        {label="New Game", event= function() NextSceneId = "GameScene" end},
+        {label="New Game", event= function() SceneManager:switchTo("GameScene") end},
         {label="Settings",
             event= function()
                 self.parentScene:openHud("SettingsHud")

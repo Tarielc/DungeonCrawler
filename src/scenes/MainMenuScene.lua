@@ -16,7 +16,6 @@ end
 
 function MainMenuScene:load()
     self.menuBackground = love.graphics.newImage("assets/menu/background.png")
-
 end
 
 
