@@ -30,7 +30,7 @@ function Hud:init(parentScene)
     self.textMaxWidthX = 140
 end
 
-function Hud:update()
+function Hud:update(dt)
     local anyHovered = false
     for _, button in ipairs(self.buttons) do
         button:update(dt)
@@ -43,11 +43,8 @@ function Hud:update()
 end
 
 function Hud:getMenuHeight()
-    local height = 0
-    for i, item in ipairs(self.menu_navigation) do
-        height = height + (i-1) * self.gapY
-    end
-    return height
+    if #self.menu_navigation == 0 then return 0 end
+    return (#self.menu_navigation - 1) * self.gapY + RESOURCES.fonts.menuFont:getHeight()
 end
 
 function Hud:draw()
@@ -62,12 +59,14 @@ function Hud:draw()
 end
 
 function Hud:keypressed(key)
+    if #self.menu_navigation == 0 then return end
     if key == "up" or key == "w" then
         self.curr_option = self.curr_option - 1
     elseif key == "down" or key == "s" then
         self.curr_option = self.curr_option + 1
     elseif key == "return" then
         self.menu_navigation[self.curr_option].event()
+        return
     end
 
     if self.curr_option < 1 then
@@ -99,8 +98,9 @@ function Hud:menuNavigationToButtons(x, y)
             text = text .. " " .. tostring(item.val)
         end
         
+        local width = RESOURCES.fonts.menuFont:getWidth(text)
         table.insert(self.buttons, Button.new(
-            startX - RESOURCES.fonts.menuFont:getWidth(text), currY, RESOURCES.fonts.menuFont:getWidth(text) * 2, RESOURCES.fonts.menuFont:getHeight(),
+            startX - width / 2, currY, width, RESOURCES.fonts.menuFont:getHeight(),
             item.event,
             function(button) self:drawMenuItem(text, startX, currY, self.curr_option == i or button.hovered) end,
             nil

@@ -1,5 +1,3 @@
-require "src.scenes.GameScene"
-require "src.scenes.MainMenuScene"
 local RESOURCES = require "RESOURCES"
 local Scenes = require "src.scenes.SCENES"
 
@@ -7,15 +5,7 @@ NextSceneId = nil
 local CurrentSceneId = nil
 local CurrentScene = nil
 
-function love.load()
-    RESOURCES:loadPersistent()
-    WindowWidth, WindowHeight = love.window.getMode()
-    -- starting scene is a main menu
-    NextSceneId = "MainMenuScene"
-end
-
-function love.update(dt)
-    -- make sure provied NextSceneId is valid
+local function applySceneChange()
     assert(Scenes[NextSceneId], "[SceneManager] Invalid NextSceneId: " .. tostring(NextSceneId))
 
     -- change the scene, if necessary
@@ -43,7 +33,17 @@ function love.update(dt)
         assert(CurrentScene, "[SceneManager] Something went wrong while create CurrentScene")
     end
 
-    -- update current scene
+end
+
+function love.load()
+    RESOURCES:loadPersistent()
+    WindowWidth, WindowHeight = love.window.getMode()
+    NextSceneId = "MainMenuScene"
+    applySceneChange()
+end
+
+function love.update(dt)
+    applySceneChange()
     if CurrentScene.update then
         CurrentScene:update(dt)
     end

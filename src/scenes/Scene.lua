@@ -9,15 +9,13 @@ function Scene.new()
 
     self:init()
 
-    self.prevHudIndex = nil
-    self.currHudIndex = nil
-    self.currHud = nil
-
     return self
 end
 
 function Scene:init() 
     self.sceneIndex = "Base Scene"
+    self.prevHudIndex = nil
+    self.currHudIndex = nil
     self.currHud = nil
 end
 
@@ -34,7 +32,7 @@ function Scene:draw()
 
     if CONFIG.debug then
         love.graphics.setColor(1, 1, 1, 1)
-        love.graphics.print("Scene: MainMenuScene", CONFIG.sceneX, CONFIG.sceneY)
+        love.graphics.print("Scene: " .. self.sceneIndex, CONFIG.sceneX, CONFIG.sceneY)
     end
 end
 
@@ -51,7 +49,7 @@ function Scene:mousepressed(x, y, button)
 end
 
 function Scene:openHud(hudIndex)
-    assert(huds[hudIndex], "[Hud Manager] Ivalid HUD: "..tostring(hudIndex))
+    assert(huds[hudIndex], "[Hud Manager] Invalid HUD: "..tostring(hudIndex))
     self:closeHud()
     
     self.currHudIndex = hudIndex
@@ -66,6 +64,10 @@ function Scene:closeHud()
     self.prevHudIndex = self.currHudIndex
     self.currHud = nil
     self.currHudIndex = nil
+end
+
+function Scene:destroy()
+    self:closeHud()
 end
 
 function Scene:prevHud()

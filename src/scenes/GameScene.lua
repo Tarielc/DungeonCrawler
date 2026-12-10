@@ -4,7 +4,6 @@ require "src.entities.coin"
 require "src.collisionManager"
 require "src.entities.orc"
 local CONFIG = require "CONFIG"
-local huds = require "src.huds.HUDS"
 
 local Scene = require "src.scenes.Scene"
 local GameScene = setmetatable({}, {__index = Scene})
@@ -16,7 +15,7 @@ function GameScene.new()
 
     Scene.init(self)
     self.sceneIndex = "GameScene"
-    self.currHud = huds["GameHud"].createHud(self)
+    self:openHud("GameHud")
     
     self:load()
     self.isPaused = false

@@ -1,6 +1,3 @@
-require "src.huds.MainMenuHud"
-local huds = require "src.huds.HUDS"
-
 local Scene = require "src.scenes.Scene"
 local MainMenuScene = setmetatable({}, {__index = Scene})
 MainMenuScene.__index = MainMenuScene
@@ -30,7 +27,7 @@ end
 
 
 function MainMenuScene:destroy()
-    self.closeHud(self)
+    Scene.destroy(self)
     self.menuBackground:release()
     self.menuBackground = nil
 end

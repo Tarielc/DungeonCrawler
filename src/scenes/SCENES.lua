@@ -15,15 +15,11 @@ local SCENES = {
         createScene = MainMenuScene.new,
     },
     GameScene = {
-        name = "MainMenu",
+        name = "Game",
         createScene = GameScene.new,
         loadSceneResources = function() executeResourceCallback(RESOURCES.loadGame)  end,
         unloadSceneResources = function() executeResourceCallback(RESOURCES.unloadGame) end,
     },
-    SettingsScene = {
-        name = "SettingScene",
-        createScene = GameScene.new
-    }
 }
 
 return SCENES

@@ -30,7 +30,6 @@ function MainMenuHud:load()
         {label="Settings",
             event= function()
                 self.parentScene:openHud("SettingsHud")
-                self.curr_option = 1
                 end},
         {label="Exit", event= function() love.event.quit() end}
     }
@@ -61,10 +60,10 @@ function MainMenuHud:draw()
     Hud.draw(self)
     -- draw images
     love.graphics.draw(self.logo, self.logoStartX, self.logoStartY)
-    love.graphics.setColor(1, 1, 1, self.socialHovered and 1 or 0.7)
 end
 
 function MainMenuHud:destroy()
+    Hud.destroy(self)
     self.logo:release()
     self.logo = nil
     self.socialIcon:release()
