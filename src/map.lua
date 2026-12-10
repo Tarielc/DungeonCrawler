@@ -79,3 +79,7 @@ end
 function Map:draw()
     self.map:draw()
 end
+
+function Map:destory()
+    sti:flush()
+end
