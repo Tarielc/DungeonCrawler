@@ -1,5 +1,5 @@
-require "MainMenuScene"
-require "GameScene"
+local MainMenuScene = require "MainMenuScene"
+local GameScene = require "GameScene"
 local Resources = require "resources"
 
 local function executeResourceCallback(callbackFunction)

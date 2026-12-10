@@ -4,27 +4,41 @@ require "src.entities.coin"
 require "src.collisionManager"
 require "src.entities.orc"
 local CONFIG = require "gameConfig"
+local huds = require "huds"
 
-GameScene = {}
+local Scene = require "Scene"
+local GameScene = setmetatable({}, {__index = Scene})
 GameScene.__index = GameScene
 
 function GameScene.new()
 
-    local self = {}
-    setmetatable(self, GameScene)
+    local self = setmetatable({}, GameScene)
 
+    Scene.init(self)
+    self.sceneIndex = "GameScene"
+    self.currHud = huds["GameHud"].createHud(self)
+    
     self:load()
-    self.coinCounter = 0
+    self.isPaused = false
+    
 
     return self
 end
--- used to display hitboxes, when true
--- score/coin counter
+
+function GameScene:togglePause()
+    self.isPaused = not self.isPaused
+    if self.isPaused then
+        self:openHud("PauseHud")
+    else
+        self:openHud("GameHud")
+    end
+end
 
 function GameScene:load()
     -- for pixel art game, we want to use nearest neighbor filter
     love.graphics.setDefaultFilter("nearest", "nearest")
 
+    self.coinCounter = 0
     self.map = Map.new()
 
     self.entities = {}
@@ -48,6 +62,11 @@ function GameScene:load()
 end
 
 function GameScene:update(dt)
+    Scene.update(self, dt)
+    if self.isPaused then
+        return
+    end
+
     for i = #self.entities, 1, -1 do
         local object = self.entities[i]
         object:update(dt, self.map)
@@ -80,6 +99,8 @@ function GameScene:draw()
             end
         end
     end
+
+    Scene.draw(self)
 end
 
 function GameScene:drawHitbox(hb)
@@ -92,13 +113,6 @@ end
 function GameScene:collectCoin(coin)
     coin:collect()
     self.coinCounter = self.coinCounter + 1
-end
-
-function GameScene:keypressed(key)
-    if key == "escape" then
-        NextSceneId = "MainMenuScene"
-    end
-
 end
 
 return GameScene
