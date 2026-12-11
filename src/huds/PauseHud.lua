@@ -1,5 +1,5 @@
 require "src.ui.Button"
-local RESOURCES = require "RESOURCES"
+local RESOURCES = require "resources"
 
 local Hud = require "src.huds.Hud"
 local PauseHud = setmetatable({}, {__index = Hud})

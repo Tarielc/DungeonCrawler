@@ -1,6 +1,7 @@
 require "src.CONSTANTS"
-require "src.animation"
+require "src.AnimationComponent"
 require "src.hitbox"
+local RESOURCES = require "resources"
 
 Coin = {}
 Coin.__index = Coin
@@ -17,8 +18,8 @@ function Coin.new(x, y)
     self.y = y
     self.scale = 2
 
-    self.coinImg = love.graphics.newImage("assets/sprites/coin.png")
-    self.animation = Animation.new(self.coinImg, 8, 2)
+    self.coinImg = RESOURCES.sprites.coin
+    self.animation = AnimationComponent.new(self.coinImg, 8, 2)
 
     self.animation:createAnimation("idle", 1, 8, 1)
     self.animation:createAnimation("collect", 9, 16, self.collectTimer)

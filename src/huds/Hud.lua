@@ -1,4 +1,4 @@
-local RESOURCES = require "RESOURCES"
+local RESOURCES = require "resources"
 local CONFIG = require "CONFIG"
 
 local Hud = {}

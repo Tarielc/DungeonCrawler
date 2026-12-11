@@ -1,22 +1,20 @@
-Animation = {}
-Animation.__index = Animation
+local RESOURCES = require "resources"
+AnimationComponent = {}
+AnimationComponent.__index = AnimationComponent
 
-function Animation.new(image, horizontal_frame_count, vertical_frame_count)
+function AnimationComponent.new(image, horizontal_frame_count, vertical_frame_count)
 
     local self = {}
-    setmetatable(self, Animation)
+    setmetatable(self, AnimationComponent)
     self.spriteSheet = image
-    self.frame_width = image:getWidth() / horizontal_frame_count
-    self.frame_height = image:getHeight() / vertical_frame_count
+    self.frameWidth, self.frameHeight, self.animationQuadsOffsetIndex =
+        RESOURCES:createAnimationQuads(
+            self.spriteSheet, horizontal_frame_count, vertical_frame_count
+        )
+
     self.animations = {}
     self.quads = {}
 
-    for y = 0, image:getHeight() - self.frame_height, self.frame_height do
-        for x = 0, image:getWidth() - self.frame_width, self.frame_width do
-            table.insert(self.quads, love.graphics.newQuad(x, y, self.frame_width, self.frame_height, image:getDimensions()))
-        end
-    end
-    
     self.currentTime = 0
     self.currentAnim = nil
     self.previousAnim = nil
@@ -24,22 +22,23 @@ function Animation.new(image, horizontal_frame_count, vertical_frame_count)
     return self
 end
 
-function Animation:createAnimation(animationKey, startFrame, endFrame, duration)
+function AnimationComponent:createAnimation(animationKey, startFrame, endFrame, duration)
     local animation = {}
     local animationQuads = {}
-    for i = 0, endFrame - startFrame do
-        animationQuads[i] = startFrame + i
+    for frame = startFrame, endFrame do
+        table.insert(animationQuads, self.animationQuadsOffsetIndex + frame)
     end
 
     animation = {
+        -- quads is just a number (An index), not actual sprite
         quads = animationQuads,
-        duration = duration or 1
+        duration = duration or 1,
     }
 
     self.animations[animationKey] = animation
 end
 
-function Animation:play(animationKey)
+function AnimationComponent:play(animationKey)
     self.previousAnim = self.currentAnim
     self.currentAnim = self.animations[animationKey]
     if self.previousAnim ~= self.currentAnim then
@@ -47,7 +46,7 @@ function Animation:play(animationKey)
     end
 end
 
-function Animation:update(dt)
+function AnimationComponent:update(dt)
     if self.currentAnim == nil then
         return
     end
@@ -57,21 +56,21 @@ function Animation:update(dt)
     end
 end
 
-function Animation:draw(x, y, facing, scale)
+function AnimationComponent:draw(x, y, facing, scale)
     if self.currentAnim == nil then
         return
     end
 
     local currentAnimFrame = math.floor(self.currentTime / self.currentAnim.duration * #self.currentAnim.quads) + 1
     currentAnimFrame = math.min(currentAnimFrame, #self.currentAnim.quads)
-    local globalQuadsFrame = self.currentAnim.quads[currentAnimFrame]
+    local globalQuadIndex = self.currentAnim.quads[currentAnimFrame]
 
     love.graphics.draw(
-        self.spriteSheet, self.quads[globalQuadsFrame],
+        self.spriteSheet, RESOURCES.animationQuads[globalQuadIndex],
         x, y,
         0,
         (scale * facing), scale,
-        self.frame_width / 2, self.frame_height / 2
+        self.frameWidth / 2, self.frameHeight / 2
     )
 end
 

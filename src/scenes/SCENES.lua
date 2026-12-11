@@ -1,12 +1,12 @@
 local MainMenuScene = require "src.scenes.MainMenuScene"
 local GameScene = require "src.scenes.GameScene"
-local RESOURCES = require "RESOURCES"
+local RESOURCES = require "resources"
 
 local function executeResourceCallback(callbackFunction)
     assert(
     type(callbackFunction) == "function",
     "[ResourceManager] Invalid load/unload function.")
-    return callbackFunction()
+    callbackFunction()
 end
 
 local SCENES = {
