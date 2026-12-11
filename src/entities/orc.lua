@@ -1,6 +1,7 @@
 require "src.CONSTANTS"
-require "src.animation"
+require "src.AnimationComponent"
 require "src.hitbox"
+local RESOURCES = require "resources"
 
 Orc = {}
 Orc.__index = Orc
@@ -22,10 +23,10 @@ function Orc.new(x, y)
     self.scale = 2
     self.facing = 1
 
-    self.orcImg = love.graphics.newImage("assets/sprites/orc.png")
+    self.orcImg = RESOURCES.sprites.orc
 
     -- create animation controller
-    self.animation = Animation.new(self.orcImg, 8, 6)
+    self.animation = AnimationComponent.new(self.orcImg, 8, 6)
     -- create idle, animations
     self.animation:createAnimation("idle", 0, 6, 0.7)
     self.animation:createAnimation("patrol", 10, 17, 1)

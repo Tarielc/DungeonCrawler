@@ -1,4 +1,4 @@
-local RESOURCES = require "RESOURCES"
+local RESOURCES = require "resources"
 SceneManager = require "src.scenes.SceneManager"
 
 WindowWidth, WindowHeight = love.window.getMode()

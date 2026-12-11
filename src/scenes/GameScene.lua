@@ -38,8 +38,6 @@ end
 
 function GameScene:load()
     -- for pixel art game, we want to use nearest neighbor filter
-    love.graphics.setDefaultFilter("nearest", "nearest")
-
     self.coinCounter = 0
     self.map = Map.new()
 

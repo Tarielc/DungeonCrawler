@@ -1,6 +1,7 @@
 require "src.CONSTANTS"
-require "src.animation"
+require "src.AnimationComponent"
 require "src.hitbox"
+local RESOURCES = require "resources"
 
 Player = {}
 Player.__index = Player
@@ -18,10 +19,9 @@ function Player.new(x, y)
 
     self.flashTimer = 0
 
-    self.playerImg = love.graphics.newImage("assets/sprites/soldier.png")
-
+    self.playerImg = RESOURCES.sprites.player
     -- create animation controller
-    self.animation = Animation.new(self.playerImg, 9, 7)
+    self.animation = AnimationComponent.new(self.playerImg, 9, 7)
     -- create idle, animations
     self.animation:createAnimation("idle", 1, 6, 0.7)
     self.animation:createAnimation("run", 10, 17, 1)
