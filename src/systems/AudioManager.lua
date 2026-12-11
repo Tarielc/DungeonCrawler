@@ -1,29 +1,11 @@
 local Settings = require "Settings"
-local EVENTS   = require "src.systems.EVENTS"
+local EVENTS   = require "src.data.events"
 local EventBus = require "src.systems.EventBus"
+MUSIC_LIST = require("src.data.music_list")
+SFX_LIST = require("src.data.sfx_list")
 
 local AudioManager = {}
 AudioManager.__index = AudioManager
-
-local MUSIC_LIST = {
-    MainMenuScene = {
-        "Medieval Vol. 2 4 (Loop).mp3",
-        "Pixel 1.mp3"
-    },
-    GameScene = {
-        "Action 3.mp3",
-        "Action 5.mp3",
-        "Ambient 3.mp3"
-    }
-}
-
-local SFX_LIST = {
-    ui = {
-        buttonClick = love.audio.newSource("assets/audio/sfx/ui/click-button.wav", "static"),
-        negativeButtonCLick = love.audio.newSource("assets/audio/sfx/ui/negative-button.wav", "static"),
-        pauseToggle = love.audio.newSource("assets/audio/sfx/ui/Swipe - 1.wav", "static")
-    }
-}
 
 function AudioManager:randomPitch()
     local offset = (math.random(2) - 1) * (self.pitchVeer or 0.1)
@@ -38,13 +20,17 @@ function AudioManager:playSfx(source, pitch)
 end
 
 function AudioManager:registerSfxAudios()
-    EventBus.on(EVENTS.buttonClick, function(clickable)
+    self.eventHandles = {
+        -- button click event
+        EventBus.on(EVENTS.buttonClick, function(clickable)
             local key = clickable and "buttonClick" or "negativeButtonCLick"
             self:playSfx(SFX_LIST["ui"][key])
-        end)
-    EventBus.on(EVENTS.pauseToggle, function(isPaused)
+        end),
+        -- pause event
+        EventBus.on(EVENTS.pauseToggle, function(isPaused)
             self:playSfx(SFX_LIST["ui"]["pauseToggle"])
         end)
+    }
 end
 
 function AudioManager.new()
@@ -67,6 +53,7 @@ function AudioManager:load()
     self.pitch = 1.0
     self.pitchVeer = 0.1
 
+    self.eventHandles = {}
     self:registerSfxAudios()
 end
 
@@ -128,6 +115,10 @@ function AudioManager:destroy()
 
     for _, track in ipairs(self.fadingTracks) do
         track.source:stop()
+    end
+    
+    for _, handle in ipairs(self.eventHandles) do
+        handle()
     end
 
     self.fadingTracks = {}

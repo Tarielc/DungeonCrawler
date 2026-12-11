@@ -5,7 +5,7 @@ require "src.collisionManager"
 require "src.entities.orc"
 local CONFIG = require "CONFIG"
 local EventBus = require "src.systems.EventBus"
-local EVENTS = require "src.systems.EVENTS"
+local EVENTS = require "src.data.EVENTS"
 
 local Scene = require "src.scenes.Scene"
 local GameScene = setmetatable({}, {__index = Scene})

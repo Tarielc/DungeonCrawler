@@ -2,11 +2,35 @@ local EventBus = {}
 local listeners = {}
 
 function EventBus.on(event, callback)
-    if listeners[event] == nil then
-        listeners[event] = {}
+    local callbacks = listeners[event]
+
+    if callbacks == nil then
+        callbacks = {}
+        listeners[event] = callbacks
     end
 
-    table.insert(listeners[event], callback)
+    local entry = {callback = callback}
+    -- local entry = callback
+    table.insert(callbacks, entry)
+    
+    return function()
+        if entry.callback == nil then
+            return
+        end
+
+        entry.callback = nil
+        for i = 1, #callbacks do
+            if callbacks[i] == entry then
+                table.remove(callbacks, i)
+                break
+            end
+        end
+
+        if #callbacks == 0 then
+            listeners[event] = nil
+        end
+
+    end
 end
 
 function EventBus.emit(event, ...)
@@ -16,8 +40,16 @@ function EventBus.emit(event, ...)
         return
     end
 
+    local snapshot = {}
     for i=1, #callbacks do
-        callbacks[i](...)
+        snapshot[i] = callbacks[i]
+    end
+
+    for i = 1, #snapshot do
+        local callback = snapshot[i].callback
+        if callback then
+            callback(...)
+        end
     end
 end
 

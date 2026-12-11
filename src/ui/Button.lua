@@ -1,5 +1,5 @@
 local CONFIG = require "CONFIG"
-local EVENTS   = require "src.systems.EVENTS"
+local EVENTS   = require "src.data.EVENTS"
 local EventBus = require "src.systems.EventBus"
 Button = {}
 Button.__index = Button
