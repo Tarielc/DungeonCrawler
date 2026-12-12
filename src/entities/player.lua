@@ -14,7 +14,7 @@ function Player.new(scene, x, y, scale)
 end
 
 function Player:load()
-    self.something = "no"
+    self.speed = ENTITIES.player.movement.speed
 end
 
 function Player:keypressed(key)

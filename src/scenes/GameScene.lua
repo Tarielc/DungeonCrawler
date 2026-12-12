@@ -32,8 +32,8 @@ function GameScene:load()
 
     self.player = Player.new(self, 300, 300, 2)
     table.insert(self.entities, self.player)
-    table.insert(self.entities, Orc.new(self, 400, 300, ENTITIES.orc, 2))
-    table.insert(self.entities, Orc.new(self, 500, 300, ENTITIES.orc, 2))
+    table.insert(self.entities, Orc.new(self, 400, 500, ENTITIES.orc, 2))
+    table.insert(self.entities, Orc.new(self, 500, 500, ENTITIES.orc, 2))
 
 end
 
@@ -70,6 +70,7 @@ function GameScene:draw()
 end
 
 function GameScene:keypressed(key)
+    Scene.keypressed(self, key)
     if self.player and self.player.keypressed then
         self.player:keypressed(key)
     end

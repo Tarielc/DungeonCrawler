@@ -58,7 +58,7 @@ local ENTITIES = {
             color = BLUE
         },
         movement = {
-            speed = 200
+            speed = 200,
         },
         combat = {
             animationKey = "simpleAattack",
@@ -72,6 +72,13 @@ local ENTITIES = {
                 offsetY = 0,
                 color = {0.75, 0.65, 0.13, 0.7}
             }
+        },
+        statemachine = {
+            walkSpeed = 100,
+            chaseSpeed = 200,
+            chaseRange = 200,
+            stopChaseRange = 300,
+            attackRange = 20
         }
     }
 }
