@@ -6,21 +6,22 @@ local RESOURCES          = require "resources"
 local Entity = {}
 Entity.__index = Entity
 
-function Entity.new(x, y, config, scale)
+function Entity.new(scene, x, y, config, scale)
 
     local self = setmetatable({}, Entity)
 
-    self:init(x, y, config, scale)
+    self:init(scene, x, y, config, scale)
 
     return self
 
 end
 
-function Entity:init(x, y, config, scale)
+function Entity:init(scene, x, y, config, scale)
 
-    assert(config, "[Entity] Invalid config.")
+    assert(type(config) == "table", "[Entity] Expected a config table.")
 
     -- general
+    self.parentScene = scene
     self.index = config.index
     self.x = x
     self.y = y
@@ -33,6 +34,8 @@ function Entity:init(x, y, config, scale)
     self:createAnimations()
     -- hitbox
     self.hitbox = Hitbox.new(config.hitbox, self.scale)
+    -- movement
+    self.speed = config.movement.speed
 end
 
 -- animations of the current entity
@@ -68,9 +71,14 @@ function Entity:getHitbox()
 end
 
 function Entity:update(dt)
+    self:movement(dt)
     if self.animation then
         self.animation:update(dt)
     end
+end
+
+function Entity:movement(dt)
+
 end
 
 function Entity:draw()
@@ -84,6 +92,58 @@ function Entity:draw()
             love.graphics.rectangle("fill", hb.x, hb.y, hb.width, hb.height)
             love.graphics.setColor(WHITE)
         end
+    end
+end
+
+-- move horizontally, snap against solid tile
+function Entity:moveX(dx)
+    if dx == 0 then return end
+    self.x = self.x + dx
+
+    local map = self.parentScene.map
+
+    -- check collision with solid tiles around hitbox
+    if not map then return end
+
+    local hb = self:getHitbox()
+    if map:rectCollides(hb) then
+        local tw = map.tileWidth
+        if dx > 0 then
+            -- right edge hit a tile: align it to that tile's left edge
+            local tileX = math.floor((hb.x + hb.width) / tw)
+            hb.x = tileX * tw - hb.width
+        else
+            -- left edge hit a tile: align it to that tile's right edge
+            local tileX = math.floor(hb.x / tw) + 1
+            hb.x = tileX * tw
+        end
+        self.x = hb.x - self.hitbox.offsetX + self.hitbox.width / 2
+    end
+end
+
+-- move vertically, snap against solid tile
+function Entity:moveY(dy)
+    if dy == 0 then return end
+    self.y = self.y + dy
+    
+    local map = self.parentScene.map
+
+    -- check collision with solid tiles around hitbox
+    if not map then return end
+
+    local hb = self:getHitbox()
+    if map:rectCollides(hb) then
+        local th = map.tileHeight
+        if dy > 0 then
+            -- bottom edge hit a tile: align it to that tile's top edge
+            local tileY = math.floor((hb.y + hb.height) / th)
+            hb.y = tileY * th - hb.height
+        else
+            -- top edge hit a tile: align it to that tile's bottom edge
+            local tileY = math.floor(hb.y / th) + 1
+            hb.y = tileY * th
+        end
+        self.y = hb.y - self.hitbox.offsetY + self.hitbox.height / 2
     end
 end
 

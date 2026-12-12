@@ -20,6 +20,9 @@ local ENTITIES = {
             offsetY = -1,
             color = {0.8, 0.2, 0.1, 0.6}
         },
+        movement = {
+            speed = 200
+        }
     },
     orc = {
         index = "orc",
@@ -41,6 +44,9 @@ local ENTITIES = {
             offsetY = -1,
             color = BLUE
         },
+        movement = {
+            speed = 200
+        }
     }
 }
 

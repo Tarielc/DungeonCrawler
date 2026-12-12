@@ -30,10 +30,10 @@ function GameScene:load()
 
     self.entities = {}
 
-    self.player = Player.new(300, 300, 2)
+    self.player = Player.new(self, 300, 300, 2)
     table.insert(self.entities, self.player)
-    table.insert(self.entities, Orc.new(400, 300, ENTITIES.orc, 2))
-    table.insert(self.entities, Orc.new(500, 300, ENTITIES.orc, 2))
+    table.insert(self.entities, Orc.new(self, 400, 300, ENTITIES.orc, 2))
+    table.insert(self.entities, Orc.new(self, 500, 300, ENTITIES.orc, 2))
 
 end
 
@@ -67,6 +67,18 @@ function GameScene:draw()
 
     -- Hud must be on top of the game
     Scene.draw(self)
+end
+
+function GameScene:keypressed(key)
+    if self.player and self.player.keypressed then
+        self.player.keypressed(self, key)
+    end
+end
+
+function GameScene:mousepressed(x, y, button)
+    if self.player and self.player.keypressed then
+        self.player.mousepressed(self, x, y, button)
+    end
 end
 
 function GameScene:togglePause()
