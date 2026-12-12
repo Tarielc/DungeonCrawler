@@ -1,19 +1,18 @@
-Hitbox = {}
+local Hitbox = {}
 Hitbox.__index = Hitbox
 
-function Hitbox.new(width, height, offsetX, offsetY, scale, color)
+function Hitbox.new(hitbox, scale)
     local self = {}
     setmetatable(self, Hitbox)
 
-    self.scale = scale or 1
-
+    self.scale = scale
     -- collision hitbox size and offset
-    self.width = width * self.scale
-    self.height = height * self.scale
-    self.offsetX = offsetX * self.scale
-    self.offsetY = offsetY * self.scale
+    self.width = hitbox.width * self.scale
+    self.height = hitbox.height * self.scale
+    self.offsetX = hitbox.offsetX * self.scale
+    self.offsetY = hitbox.offsetY * self.scale
 
-    self.color = color or RED
+    self.color = hitbox.color or RED
 
     return self
 end
@@ -28,3 +27,5 @@ function Hitbox:getHitbox(x, y)
         color = self.color
     }
 end
+
+return Hitbox

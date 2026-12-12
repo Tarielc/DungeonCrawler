@@ -5,6 +5,7 @@ local RESOURCES = require "resources"
 require "src.map"
 local Player = require "src.entities.Player"
 local Orc = require "src.entities.Orc"
+local ENTITIES = require "src.data.entities"
 
 local Scene = require "src.scenes.Scene"
 local GameScene = setmetatable({}, {__index = Scene})
@@ -29,10 +30,10 @@ function GameScene:load()
 
     self.entities = {}
 
-    self.player = Player.new(RESOURCES.sprites.player, 300, 300)
-    self.orc = Orc.new(RESOURCES.sprites.orc, 400, 300)
+    self.player = Player.new(300, 300, 2)
     table.insert(self.entities, self.player)
-    table.insert(self.entities, self.orc)
+    table.insert(self.entities, Orc.new(400, 300, ENTITIES.orc, 2))
+    table.insert(self.entities, Orc.new(500, 300, ENTITIES.orc, 2))
 
 end
 

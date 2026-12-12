@@ -103,12 +103,6 @@
 --     Scene.draw(self)
 -- end
 
--- function GameScene:drawHitbox(hb)
---     love.graphics.setColor(hb.color)
---     love.graphics.rectangle("fill", hb.x, hb.y, hb.width, hb.height)
---     love.graphics.setColor(WHITE)
--- end
-
 -- -- collect coin
 -- function GameScene:collectCoin(coin)
 --     coin:collect()

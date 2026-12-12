@@ -2,10 +2,10 @@ local Entity = require "src.entities.Entity"
 local Orc = setmetatable({}, Entity)
 Orc.__index = Orc
 
-function Orc.new(spriteSheet, x, y)
+function Orc.new(x, y, config, scale)
     local self = setmetatable({}, Orc)
 
-    Entity.init(self, spriteSheet, x, y)
+    Entity.init(self, x, y, config, scale)
 
     self:load()
 
@@ -13,7 +13,6 @@ function Orc.new(spriteSheet, x, y)
 end
 
 function Orc:load()
-    self.index = "OrcEntity"
     self:initializeAnimation()
 end
 

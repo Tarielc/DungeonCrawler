@@ -1,3 +1,5 @@
+local ENTITIES = require "src.data.entities"
+
 local RESOURCES = {
     fonts = {},
     images = {},
@@ -49,16 +51,16 @@ end
 
 function RESOURCES.loadGame()
     love.graphics.setDefaultFilter("nearest", "nearest")
-    RESOURCES.sprites.player = love.graphics.newImage("assets/sprites/soldier.png")
-    RESOURCES.sprites.orc = love.graphics.newImage("assets/sprites/orc.png")
+    RESOURCES.sprites[ENTITIES.player.index] = love.graphics.newImage("assets/sprites/soldier.png")
+    RESOURCES.sprites[ENTITIES.orc.index] = love.graphics.newImage("assets/sprites/orc.png")
     RESOURCES.sprites.coin = love.graphics.newImage("assets/sprites/coin.png")
 end
 
 function RESOURCES.unloadGame()
-    RESOURCES.sprites.player:release()
-    RESOURCES.sprites.player = nil
-    RESOURCES.sprites.orc:release()
-    RESOURCES.sprites.orc = nil
+    RESOURCES.sprites[ENTITIES.player.index]:release()
+    RESOURCES.sprites[ENTITIES.player.index] = nil
+    RESOURCES.sprites[ENTITIES.orc.index]:release()
+    RESOURCES.sprites[ENTITIES.orc.index] = nil
     RESOURCES.sprites.coin:release()
     RESOURCES.sprites.coin = nil
 end

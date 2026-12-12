@@ -1,11 +1,12 @@
 local Entity = require "src.entities.Entity"
+local ENTITIES = require "src.data.entities"
 local Player = setmetatable({}, Entity)
 Player.__index = Player
 
-function Player.new(spriteSheet, x, y)
+function Player.new(x, y, scale)
     local self = setmetatable({}, Player)
 
-    Entity.init(self, spriteSheet, x, y)
+    Entity.init(self, x, y, ENTITIES.player, scale)
 
     self:load()
 
@@ -13,7 +14,6 @@ function Player.new(spriteSheet, x, y)
 end
 
 function Player:load()
-    self.index = "PlayerEntity"
     self:initializeAnimation()
 end
 
