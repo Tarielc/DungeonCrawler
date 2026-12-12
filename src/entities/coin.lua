@@ -1,5 +1,5 @@
 require "src.CONSTANTS"
-require "src.AnimationComponent"
+require "src.components.AnimationComponent"
 require "src.hitbox"
 local RESOURCES = require "resources"
 

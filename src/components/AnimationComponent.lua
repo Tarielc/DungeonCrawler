@@ -1,16 +1,18 @@
 local RESOURCES = require "resources"
-AnimationComponent = {}
+
+local AnimationComponent = {}
 AnimationComponent.__index = AnimationComponent
 
-function AnimationComponent.new(image, horizontal_frame_count, vertical_frame_count)
+function AnimationComponent.new(parent, image)
 
     local self = {}
     setmetatable(self, AnimationComponent)
-    self.spriteSheet = image
-    self.frameWidth, self.frameHeight, self.animationQuadsOffsetIndex =
-        RESOURCES:createAnimationQuads(
-            self.spriteSheet, horizontal_frame_count, vertical_frame_count
-        )
+
+    self.parent = nil
+    self.spriteSheet = nil
+    self.frameWidth = nil
+    self.frameHeight = nil
+    self.animationQuadsIndex = nil
 
     self.animations = {}
     self.quads = {}
@@ -22,16 +24,25 @@ function AnimationComponent.new(image, horizontal_frame_count, vertical_frame_co
     return self
 end
 
+function AnimationComponent:initialize(parent, spriteSheet, rows, columns)
+    self.parent = parent
+    self.spriteSheet = spriteSheet
+    self.frameWidth, self.frameHeight, self.animationQuads =
+    RESOURCES:createAnimationQuads(
+        self.parent.index, self.spriteSheet, rows, columns
+    )
+end
+
 function AnimationComponent:createAnimation(animationKey, startFrame, endFrame, duration)
     local animation = {}
-    local animationQuads = {}
+    local currentAnimationQuads = {}
     for frame = startFrame, endFrame do
-        table.insert(animationQuads, self.animationQuadsOffsetIndex + frame)
+        table.insert(currentAnimationQuads, frame)
     end
 
     animation = {
         -- quads is just a number (An index), not actual sprite
-        quads = animationQuads,
+        quads = currentAnimationQuads,
         duration = duration or 1,
     }
 
@@ -61,12 +72,17 @@ function AnimationComponent:draw(x, y, facing, scale)
         return
     end
 
-    local currentAnimFrame = math.floor(self.currentTime / self.currentAnim.duration * #self.currentAnim.quads) + 1
-    currentAnimFrame = math.min(currentAnimFrame, #self.currentAnim.quads)
-    local globalQuadIndex = self.currentAnim.quads[currentAnimFrame]
+    -- currentAnimFrameIndex is the   -key-   of the table, it represents frame number for  -current animation-
+    -- currentAnimFrameValue is the  -value-  of the table, it represents frame number for  -whole spritesheet-
+    -- currentAnimFrameValue can be also called globalAnimFrameIndex
+
+    local currentAnimFrameIndex = math.floor(self.currentTime / self.currentAnim.duration * #self.currentAnim.quads) + 1
+    currentAnimFrameIndex = math.min(currentAnimFrameIndex, #self.currentAnim.quads)
+
+    local currentAnimFrameValue = self.currentAnim.quads[currentAnimFrameIndex]
 
     love.graphics.draw(
-        self.spriteSheet, RESOURCES.animationQuads[globalQuadIndex],
+        self.spriteSheet, self.animationQuads[currentAnimFrameValue],
         x, y,
         0,
         (scale * facing), scale,
@@ -74,3 +90,4 @@ function AnimationComponent:draw(x, y, facing, scale)
     )
 end
 
+return AnimationComponent

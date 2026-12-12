@@ -1,86 +1,36 @@
-require "src.CONSTANTS"
-require "src.AnimationComponent"
-require "src.hitbox"
-local RESOURCES = require "resources"
-
-Orc = {}
+local Entity = require "src.entities.Entity"
+local Orc = setmetatable({}, Entity)
 Orc.__index = Orc
 
-function Orc.new(x, y)
-    local self = {}
-    setmetatable(self, Orc)
+function Orc.new(spriteSheet, x, y)
+    local self = setmetatable({}, Orc)
 
-    self.x = x
-    self.y = y
+    Entity.init(self, spriteSheet, x, y)
 
-    self.homeX = x
-    self.homeY = y
-    self.patrolRangeX = 300
-
-    self.facing = 1
-
-    self.speed = 100
-    self.scale = 2
-    self.facing = 1
-
-    self.orcImg = RESOURCES.sprites.orc
-
-    -- create animation controller
-    self.animation = AnimationComponent.new(self.orcImg, 8, 6)
-    -- create idle, animations
-    self.animation:createAnimation("idle", 0, 6, 0.7)
-    self.animation:createAnimation("patrol", 10, 17, 1)
-    self.animation:play("idle")
-
-    -- collision hitbox size and offset
-    self.hitbox = Hitbox.new(8, 16, 0, -1, self.scale, BLUE)
+    self:load()
 
     return self
 end
 
-function Orc:update(dt, map)
-    self.animation:update(dt)
-    self:movement(dt, map)
+function Orc:load()
+    self.index = "OrcEntity"
+    self:initializeAnimation()
 end
 
-function Orc:draw()
-    self.animation:draw(
-        self.x, self.y,
-        self.facing,
-        self.scale
-    )
+function Orc:initializeAnimation()
+
+    local row = 6
+    local col = 8
+
+    self.animation:initialize(self, self.sprite, row, col)
+    self.animation:createAnimation("idle", 1, 7, 0.7)
+    self.animation:createAnimation("run", 9, 17, 1)
+    self.animation:createAnimation("simpleAattack", 16, 22, 0.7)
+    self.animation:createAnimation("heavyAttack", 24, 30, 0.7)
+    self.animation:createAnimation("hurt", 32, 36, 0.9)
+    self.animation:createAnimation("death", 40, 44, 0.6)
+    self.animation:play("run")
+
 end
 
--- Control player movement
-function Orc:movement(dt)
-    local maxDistanceLeft = self.homeX - self.patrolRangeX
-    local maxDistanceRight = self.homeX + self.patrolRangeX
-    local move_v = 0
-    if self.facing == 1 then
-        if self.x < maxDistanceRight then
-            move_v = 1
-        else
-            self.facing = -1
-            move_v = -1
-        end
-    elseif self.facing == -1 then
-        if self.x > maxDistanceLeft then
-            move_v = -1
-        else
-            self.facing = 1
-            move_v = 1
-        end
-        
-    end
-
-    if move_v ~= 0 then
-        self.x = self.x + self.speed * move_v * dt
-        self.animation:play("patrol")
-    end
-end
-
-
-function Orc:getHitbox()
-    local hitbox = self.hitbox:getHitbox(self.x, self.y)
-    return hitbox
-end
+return Orc

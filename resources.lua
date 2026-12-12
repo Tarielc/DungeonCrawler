@@ -20,23 +20,31 @@ function RESOURCES.loadPersistent()
     RESOURCES.cursors.HandCursor = love.mouse.getSystemCursor("hand")
 end
 
-function RESOURCES:createAnimationQuads(image, horizontal_frame_count, vertical_frame_count)
-    local animation_quads_offset_index = #RESOURCES.animationQuads
-    local frame_width = image:getWidth() / horizontal_frame_count
-    local frame_height = image:getHeight() / vertical_frame_count
+function RESOURCES:createAnimationQuads(index, image, rows, columns)
+    -- count frame width
+    local frame_width = image:getWidth() / columns
+    local frame_height = image:getHeight() / rows
 
-    for row = 0, vertical_frame_count - 1 do
-        local y = row * frame_height
-        for col = 0, horizontal_frame_count - 1 do
-            local x = col * frame_width
-            table.insert(
-                RESOURCES.animationQuads,
-                love.graphics.newQuad(x, y, frame_width, frame_height, image:getDimensions())
-            )
+    -- only create new quads, if quads doesn't exists for the given index
+    if not RESOURCES.animationQuads[index] then
+        RESOURCES.animationQuads[index] = {}
+        for row = 0, rows - 1 do
+            local y = row * frame_height
+            for col = 0, columns - 1 do
+                local x = col * frame_width
+                table.insert(
+                    RESOURCES.animationQuads[index],
+                    love.graphics.newQuad(x, y, frame_width, frame_height, image:getDimensions())
+                )
+            end
         end
     end
 
-    return frame_width, frame_height, animation_quads_offset_index
+    -- get the index of current quads
+    local animation_quads_index = RESOURCES.animationQuads[index]
+
+    -- return useful data
+    return frame_width, frame_height, animation_quads_index
 end
 
 function RESOURCES.loadGame()
@@ -44,7 +52,6 @@ function RESOURCES.loadGame()
     RESOURCES.sprites.player = love.graphics.newImage("assets/sprites/soldier.png")
     RESOURCES.sprites.orc = love.graphics.newImage("assets/sprites/orc.png")
     RESOURCES.sprites.coin = love.graphics.newImage("assets/sprites/coin.png")
-
 end
 
 function RESOURCES.unloadGame()
