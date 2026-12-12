@@ -19,6 +19,7 @@ function CombatComponent.new(config, parent)
     
     self.isSwinging = false
     self.doesDamage = false
+    self.isCooldown = false
     self.currentTime = 0
 
     return self
@@ -30,7 +31,6 @@ function CombatComponent:swing()
 
     self.isSwinging = true
     self.currentTime = 0
-    self.parent.animation:play(self.animName)
 end
 
 function CombatComponent:update(dt)

@@ -1,8 +1,8 @@
-local Hitbox = require "src.hitbox"
 local AnimationComponent = require "src.components.AnimationComponent"
-local CONFIG             = require "CONFIG"
-local RESOURCES          = require "resources"
 local CombatComponent    = require "src.components.CombatComponent"
+local Hitbox             = require "src.hitbox"
+local RESOURCES          = require "resources"
+local CONFIG             = require "CONFIG"
 
 local Entity = {}
 Entity.__index = Entity
@@ -35,8 +35,6 @@ function Entity:init(scene, x, y, config, scale)
     self:createAnimations()
     -- hitbox
     self.hitbox = Hitbox.new(config.hitbox, self.scale)
-    -- movement
-    self.speed = config.movement.speed
     -- combat
     self.combat = CombatComponent.new(self.config.combat, self)
 end
@@ -116,7 +114,8 @@ function Entity:moveX(dx)
     if not map then return end
 
     local hb = self:getHitbox()
-    if map:rectCollides(hb) then
+    local mapCollides = map:rectCollides(hb)
+    if mapCollides then
         local tw = map.tileWidth
         if dx > 0 then
             -- right edge hit a tile: align it to that tile's left edge
@@ -129,6 +128,7 @@ function Entity:moveX(dx)
         end
         self.x = hb.x - self.hitbox.offsetX + self.hitbox.width / 2
     end
+    return mapCollides
 end
 
 -- move vertically, snap against solid tile
@@ -142,7 +142,8 @@ function Entity:moveY(dy)
     if not map then return end
 
     local hb = self:getHitbox()
-    if map:rectCollides(hb) then
+    local mapCollides = map:rectCollides(hb)
+    if mapCollides then
         local th = map.tileHeight
         if dy > 0 then
             -- bottom edge hit a tile: align it to that tile's top edge
@@ -155,6 +156,7 @@ function Entity:moveY(dy)
         end
         self.y = hb.y - self.hitbox.offsetY + self.hitbox.height / 2
     end
+    return mapCollides
 end
 
 return Entity
