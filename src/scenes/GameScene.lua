@@ -71,7 +71,7 @@ end
 
 function GameScene:keypressed(key)
     if self.player and self.player.keypressed then
-        self.player.keypressed(self, key)
+        self.player:keypressed(key)
     end
 end
 

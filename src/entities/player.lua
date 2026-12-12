@@ -17,6 +17,12 @@ function Player:load()
     self.something = "no"
 end
 
+function Player:keypressed(key)
+    if key == "e" then
+        self.combat:swing()
+    end
+end
+
 -- Control PLAYERNO movement
 function Player:movement(dt)
     local move_h = 0

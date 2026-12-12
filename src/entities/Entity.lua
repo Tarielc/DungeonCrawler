@@ -2,6 +2,7 @@ local Hitbox = require "src.hitbox"
 local AnimationComponent = require "src.components.AnimationComponent"
 local CONFIG             = require "CONFIG"
 local RESOURCES          = require "resources"
+local CombatComponent    = require "src.components.CombatComponent"
 
 local Entity = {}
 Entity.__index = Entity
@@ -36,6 +37,8 @@ function Entity:init(scene, x, y, config, scale)
     self.hitbox = Hitbox.new(config.hitbox, self.scale)
     -- movement
     self.speed = config.movement.speed
+    -- combat
+    self.combat = CombatComponent.new(self.config.combat, self)
 end
 
 -- animations of the current entity
@@ -63,7 +66,7 @@ function Entity:createAnimations()
         -- if safe, create animation 
         self.animation:createAnimation(anim.animKey, anim.startFrame, anim.endFrame, anim.duration)
     end
-    self.animation:play("idle")
+    self.animation:play("simpleAattack")
 end
 
 function Entity:getHitbox()
@@ -75,6 +78,9 @@ function Entity:update(dt)
     if self.animation then
         self.animation:update(dt)
     end
+    if self.combat then
+        self.combat:update(dt)
+    end
 end
 
 function Entity:movement(dt)
@@ -84,6 +90,9 @@ end
 function Entity:draw()
     if self.animation then
         self.animation:draw(self.x, self.y, self.facing, self.scale)
+    end
+    if self.combat then
+        self.combat:draw()
     end
     if CONFIG.debug == true then
         local hb = self:getHitbox()

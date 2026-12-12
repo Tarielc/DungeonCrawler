@@ -6,7 +6,7 @@ local ENTITIES = {
             anims = {
                 {animKey = "idle",          startFrame = 1,  endFrame = 6,  duration = 0.7},
                 {animKey = "run",           startFrame = 10, endFrame = 17, duration = 1.0},
-                {animKey = "simpleAattack", startFrame = 19, endFrame = 24, duration = 0.7},
+                {animKey = "simpleAattack", startFrame = 19, endFrame = 24, duration = 0.6},
                 {animKey = "heavyAttack",   startFrame = 28, endFrame = 33, duration = 0.7},
                 {animKey = "shoot",         startFrame = 37, endFrame = 46, duration = 0.9},
                 {animKey = "hurt",          startFrame = 46, endFrame = 49, duration = 0.6},
@@ -22,6 +22,19 @@ local ENTITIES = {
         },
         movement = {
             speed = 200
+        },
+        combat = {
+            animationKey = "simpleAattack",
+            windupTime = 0.2,
+            openTime = 0.3,
+            cooldownTime = 0.2,
+            hitbox = {
+                width = 12,
+                height = 16,
+                offsetX = 12,
+                offsetY = 0,
+                color = {0.75, 0.65, 0.13, 0.7}
+            }
         }
     },
     orc = {
@@ -46,6 +59,19 @@ local ENTITIES = {
         },
         movement = {
             speed = 200
+        },
+        combat = {
+            animationKey = "simpleAattack",
+            windupTime = 0.2,
+            openTime = 0.3,
+            cooldownTime = 0.2,
+            hitbox = {
+                width = 12,
+                height = 16,
+                offsetX = 12,
+                offsetY = 0,
+                color = {0.75, 0.65, 0.13, 0.7}
+            }
         }
     }
 }
