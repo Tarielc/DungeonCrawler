@@ -20,6 +20,7 @@ function AnimationComponent.new()
     self.quads = {}
 
     self.currentTime = 0
+    self.finished = false
     self.currentAnim = nil
     self.previousAnim = nil
 
@@ -37,7 +38,7 @@ function AnimationComponent:initialize(parent, spriteSheet, rows, columns)
     )
 end
 
-function AnimationComponent:createAnimation(animationKey, startFrame, endFrame, duration)
+function AnimationComponent:createAnimation(animationKey, startFrame, endFrame, duration, loop, priority)
     local animation = {}
     local currentAnimationQuads = {}
     for frame = startFrame, endFrame do
@@ -48,16 +49,28 @@ function AnimationComponent:createAnimation(animationKey, startFrame, endFrame, 
         -- quads is just a number (An index), not actual sprite
         quads = currentAnimationQuads,
         duration = duration or 1,
+        loop = loop,
+        priority = priority or 1,
     }
 
     self.animations[animationKey] = animation
 end
 
 function AnimationComponent:play(animationKey)
+    local newAnim = self.animations[animationKey]
+    assert(newAnim, "[AnimationComponent] invalid animation key.")
+
+    if self.currentAnim ~= nil
+        and not self.finished
+        and newAnim.priority < self.currentAnim.priority then
+        return
+    end
+
     self.previousAnim = self.currentAnim
-    self.currentAnim = self.animations[animationKey]
+    self.currentAnim = newAnim
     if self.previousAnim ~= self.currentAnim then
         self.currentTime = 0
+        self.finished = false
     end
 end
 
@@ -67,7 +80,12 @@ function AnimationComponent:update(dt)
     end
     self.currentTime = self.currentTime + dt
     if self.currentTime >= self.currentAnim.duration then
-        self.currentTime = self.currentTime - self.currentAnim.duration
+        if self.currentAnim.loop then
+            self.currentTime = self.currentTime - self.currentAnim.duration
+        else
+            self.currentTime = self.currentAnim.duration
+            self.finished = true
+        end
     end
 end
 

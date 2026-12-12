@@ -5,7 +5,7 @@ function Hitbox.new(hitbox, scale)
     local self = {}
     setmetatable(self, Hitbox)
 
-    self.scale = scale
+    self.scale = scale or 1
     -- collision hitbox size and offset
     self.width = hitbox.width * self.scale
     self.height = hitbox.height * self.scale
@@ -18,9 +18,10 @@ function Hitbox.new(hitbox, scale)
 end
 
 -- collision hitbox translated from center origin to top-left origin
-function Hitbox:getHitbox(x, y)
+function Hitbox:getHitbox(x, y, facing)
+    local facing = facing or 1
     return {
-        x = x + self.offsetX - self.width / 2,
+        x = x + (self.offsetX * facing) - self.width / 2,
         y = y + self.offsetY - self.height / 2,
         width = self.width,
         height = self.height,

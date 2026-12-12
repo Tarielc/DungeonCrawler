@@ -55,9 +55,16 @@ function CombatComponent:update(dt)
     end
 end
 
+function CombatComponent:getHitbox()
+
+    local hb = self.hitbox:getHitbox(self.parent.x, self.parent.y, self.parent.facing)
+    return hb
+
+end
+
 function CombatComponent:draw()
     if self.doesDamage then
-        local hb = self.hitbox:getHitbox(self.parent.x, self.parent.y)
+        local hb = self:getHitbox()
         love.graphics.setColor(hb.color)
         love.graphics.rectangle("fill", hb.x, hb.y, hb.width, hb.height)
         love.graphics.setColor(WHITE)

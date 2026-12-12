@@ -64,13 +64,13 @@ function Entity:createAnimations()
         )
 
         -- if safe, create animation 
-        self.animation:createAnimation(anim.animKey, anim.startFrame, anim.endFrame, anim.duration)
+        self.animation:createAnimation(anim.animKey, anim.startFrame, anim.endFrame, anim.duration, anim.loop, anim.priority)
     end
-    self.animation:play("simpleAattack")
+    self.animation:play("idle")
 end
 
 function Entity:getHitbox()
-    return self.hitbox:getHitbox(self.x, self.y)
+    return self.hitbox:getHitbox(self.x, self.y, self.facing)
 end
 
 function Entity:update(dt)
@@ -100,6 +100,7 @@ function Entity:draw()
             love.graphics.setColor(hb.color)
             love.graphics.rectangle("fill", hb.x, hb.y, hb.width, hb.height)
             love.graphics.setColor(WHITE)
+            love.graphics.circle("fill", self.x, self.y, 2)
         end
     end
 end

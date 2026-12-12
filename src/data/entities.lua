@@ -4,13 +4,13 @@ local ENTITIES = {
         animation = {
             rows = 7, cols = 9,
             anims = {
-                {animKey = "idle",          startFrame = 1,  endFrame = 6,  duration = 0.7},
-                {animKey = "run",           startFrame = 10, endFrame = 17, duration = 1.0},
-                {animKey = "simpleAattack", startFrame = 19, endFrame = 24, duration = 0.6},
-                {animKey = "heavyAttack",   startFrame = 28, endFrame = 33, duration = 0.7},
-                {animKey = "shoot",         startFrame = 37, endFrame = 46, duration = 0.9},
-                {animKey = "hurt",          startFrame = 46, endFrame = 49, duration = 0.6},
-                {animKey = "death",         startFrame = 55, endFrame = 59, duration = 1.3},
+                {animKey = "idle",          startFrame = 1,  endFrame = 6,  duration = 0.7, loop = true},
+                {animKey = "run",           startFrame = 10, endFrame = 17, duration = 1.0, loop = true},
+                {animKey = "simpleAattack", startFrame = 19, endFrame = 24, duration = 0.6, loop = false, priority = 5},
+                {animKey = "heavyAttack",   startFrame = 28, endFrame = 33, duration = 0.7, loop = false, priority = 5},
+                {animKey = "shoot",         startFrame = 37, endFrame = 46, duration = 0.9, loop = false, priority = 5},
+                {animKey = "hurt",          startFrame = 46, endFrame = 49, duration = 0.6, loop = false, priority = 10},
+                {animKey = "death",         startFrame = 55, endFrame = 59, duration = 1.3, loop = false, priority = 15},
             }
         },
         hitbox = {
@@ -29,9 +29,9 @@ local ENTITIES = {
             openTime = 0.3,
             cooldownTime = 0.2,
             hitbox = {
-                width = 12,
-                height = 16,
-                offsetX = 12,
+                width = 22,
+                height = 18,
+                offsetX = 8,
                 offsetY = 0,
                 color = {0.75, 0.65, 0.13, 0.7}
             }
@@ -42,12 +42,12 @@ local ENTITIES = {
         animation = {
             rows = 6, cols = 8,
             anims = {
-                {animKey = "idle",          startFrame = 1,  endFrame = 6,  duration = 0.7},
-                {animKey = "run",           startFrame = 9,  endFrame = 17, duration = 1.0},
-                {animKey = "simpleAattack", startFrame = 16, endFrame = 22, duration = 0.7},
-                {animKey = "heavyAttack",   startFrame = 24, endFrame = 30, duration = 0.7},
-                {animKey = "hurt",          startFrame = 32, endFrame = 36, duration = 0.9},
-                {animKey = "death",         startFrame = 40, endFrame = 44, duration = 0.6},
+                {animKey = "idle",          startFrame = 1,  endFrame = 6,  duration = 0.7, loop = true},
+                {animKey = "run",           startFrame = 9,  endFrame = 17, duration = 1.0, loop = true},
+                {animKey = "simpleAattack", startFrame = 16, endFrame = 22, duration = 0.7, loop = false, priority = 5},
+                {animKey = "heavyAttack",   startFrame = 24, endFrame = 30, duration = 0.7, loop = false, priority = 5},
+                {animKey = "hurt",          startFrame = 32, endFrame = 36, duration = 0.9, loop = false, priority = 10},
+                {animKey = "death",         startFrame = 40, endFrame = 44, duration = 0.6, loop = false, priority = 15},
             }
         },
         hitbox = {
