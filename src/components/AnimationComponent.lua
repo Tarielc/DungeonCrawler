@@ -3,13 +3,15 @@ local RESOURCES = require "resources"
 local AnimationComponent = {}
 AnimationComponent.__index = AnimationComponent
 
-function AnimationComponent.new(parent, image)
+function AnimationComponent.new()
 
     local self = {}
     setmetatable(self, AnimationComponent)
 
     self.parent = nil
     self.spriteSheet = nil
+    self.rows = nil
+    self.cols = nil
     self.frameWidth = nil
     self.frameHeight = nil
     self.animationQuadsIndex = nil
@@ -25,6 +27,8 @@ function AnimationComponent.new(parent, image)
 end
 
 function AnimationComponent:initialize(parent, spriteSheet, rows, columns)
+    self.rows = rows
+    self.cols = columns
     self.parent = parent
     self.spriteSheet = spriteSheet
     self.frameWidth, self.frameHeight, self.animationQuads =

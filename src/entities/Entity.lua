@@ -2,6 +2,7 @@ local Hitbox = require "src.hitbox"
 local AnimationComponent = require "src.components.AnimationComponent"
 local CONFIG             = require "CONFIG"
 local RESOURCES          = require "resources"
+
 local Entity = {}
 Entity.__index = Entity
 
@@ -17,6 +18,8 @@ end
 
 function Entity:init(x, y, config, scale)
 
+    assert(config, "[Entity] Invalid config.")
+
     -- general
     self.index = config.index
     self.x = x
@@ -26,13 +29,38 @@ function Entity:init(x, y, config, scale)
     -- animation
     self.facing = 1
     self.scale = scale or 1
-    self.animation = AnimationComponent.new(self, self.sprite)
+    self.animation = AnimationComponent.new()
+    self:createAnimations()
     -- hitbox
     self.hitbox = Hitbox.new(config.hitbox, self.scale)
 end
 
-function Entity:initializeAnimation()
-    -- must be overriden for every entity that needs animations
+-- animations of the current entity
+function Entity:createAnimations()
+    assert(
+        self.config.animation
+        or self.config.animation.row
+        or self.config.animation.col
+        or self.config.animation.anims,
+        "[Entity] Invalid animation config."
+    )
+
+    self.animation:initialize(self, self.sprite, self.config.animation.rows, self.config.animation.cols)
+
+    for _, anim in ipairs(self.config.animation.anims) do
+        assert(
+            anim
+            or anim.startFrame <= 0
+            or anim.endFrame > (self.config.animation.rows * self.config.animation.cols)
+            or self.config.animation.anims.animKey
+            or anim.duration <= 0,
+            "[Entity] animation can't be created. Invalid data for: "..tostring(anim.animationKey)
+        )
+
+        -- if safe, create animation 
+        self.animation:createAnimation(anim.animKey, anim.startFrame, anim.endFrame, anim.duration)
+    end
+    self.animation:play("idle")
 end
 
 function Entity:getHitbox()

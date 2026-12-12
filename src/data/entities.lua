@@ -1,6 +1,18 @@
 local ENTITIES = {
     player = {
         index = "player",
+        animation = {
+            rows = 7, cols = 9,
+            anims = {
+                {animKey = "idle",          startFrame = 1,  endFrame = 6,  duration = 0.7},
+                {animKey = "run",           startFrame = 10, endFrame = 17, duration = 1.0},
+                {animKey = "simpleAattack", startFrame = 19, endFrame = 24, duration = 0.7},
+                {animKey = "heavyAttack",   startFrame = 28, endFrame = 33, duration = 0.7},
+                {animKey = "shoot",         startFrame = 37, endFrame = 46, duration = 0.9},
+                {animKey = "hurt",          startFrame = 46, endFrame = 49, duration = 0.6},
+                {animKey = "death",         startFrame = 55, endFrame = 59, duration = 1.3},
+            }
+        },
         hitbox = {
             width = 8,
             height = 16,
@@ -11,6 +23,17 @@ local ENTITIES = {
     },
     orc = {
         index = "orc",
+        animation = {
+            rows = 6, cols = 8,
+            anims = {
+                {animKey = "idle",          startFrame = 1,  endFrame = 6,  duration = 0.7},
+                {animKey = "run",           startFrame = 9,  endFrame = 17, duration = 1.0},
+                {animKey = "simpleAattack", startFrame = 16, endFrame = 22, duration = 0.7},
+                {animKey = "heavyAttack",   startFrame = 24, endFrame = 30, duration = 0.7},
+                {animKey = "hurt",          startFrame = 32, endFrame = 36, duration = 0.9},
+                {animKey = "death",         startFrame = 40, endFrame = 44, duration = 0.6},
+            }
+        },
         hitbox = {
             width = 8,
             height = 16,
