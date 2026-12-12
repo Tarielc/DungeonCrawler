@@ -1,64 +1,30 @@
-require "src.CONSTANTS"
-require "src.AnimationComponent"
-require "src.hitbox"
-local RESOURCES = require "resources"
-
-Player = {}
+local Entity = require "src.entities.Entity"
+local ENTITIES = require "src.data.entities"
+local Player = setmetatable({}, Entity)
 Player.__index = Player
 
-function Player.new(x, y)
-    local self = {}
-    setmetatable(self, Player)
+function Player.new(scene, x, y, scale)
+    local self = setmetatable({}, Player)
 
-    self.x = x
-    self.y = y
+    Entity.init(self, scene, x, y, ENTITIES.player, scale)
 
-    self.speed = 200
-    self.scale = 2
-    self.facing = 1
-
-    self.flashTimer = 0
-
-    self.playerImg = RESOURCES.sprites.player
-    -- create animation controller
-    self.animation = AnimationComponent.new(self.playerImg, 9, 7)
-    -- create idle, animations
-    self.animation:createAnimation("idle", 1, 6, 0.7)
-    self.animation:createAnimation("run", 10, 17, 1)
-    self.animation:play("idle")
-
-    -- collision hitbox size and offset
-    self.hitbox = Hitbox.new(8, 16, 0, -1, self.scale, RED)
+    self:load()
 
     return self
 end
 
-function Player:update(dt, map)
-    self.animation:update(dt)
-    self:movement(dt, map)
+function Player:load()
+    self.something = "no"
+end
 
-    if self.flashTimer > 0 then
-        self.flashTimer = self.flashTimer - dt
+function Player:keypressed(key)
+    if key == "e" then
+        self.combat:swing()
     end
 end
 
-function Player:draw()
-    if self.flashTimer > 0 then
-        love.graphics.setColor(1, 0.2, 0.2)
-    end
-
-    self.animation:draw(
-        self.x, self.y,
-        self.facing,
-        self.scale
-    )
-
-    love.graphics.setColor(1, 1, 1, 1)
-end
-
-
--- Control player movement
-function Player:movement(dt, map)
+-- Control PLAYERNO movement
+function Player:movement(dt)
     local move_h = 0
     local move_v = 0
     -- Horizontal movement input
@@ -87,71 +53,15 @@ function Player:movement(dt, map)
             self.facing = (move_h > 0) and 1 or -1
         end
         -- apply normalized movement speed, one axis at a time so the
-        -- player slides along walls instead of sticking to them
+        -- PLAYERNO slides along walls instead of sticking to them
         local dx = math.cos(direction) * self.speed * dt
         local dy = math.sin(direction) * self.speed * dt
-        self:moveX(dx, map)
-        self:moveY(dy, map)
+        self:moveX(dx)
+        self:moveY(dy)
     else
         -- if no movement input, play idle animation
         self.animation:play("idle")
     end
 end
 
--- move horizontally, snap against solid tile
-function Player:moveX(dx, map)
-    if dx == 0 then return end
-    self.x = self.x + dx
-
-    -- check collision with solid tiles around hitbox
-    if not map then return end
-
-    local hb = self:getHitbox()
-    if map:rectCollides(hb) then
-        local tw = map.tileWidth
-        if dx > 0 then
-            -- right edge hit a tile: align it to that tile's left edge
-            local tileX = math.floor((hb.x + hb.width) / tw)
-            hb.x = tileX * tw - hb.width
-        else
-            -- left edge hit a tile: align it to that tile's right edge
-            local tileX = math.floor(hb.x / tw) + 1
-            hb.x = tileX * tw
-        end
-        self.x = hb.x - self.hitbox.offsetX + self.hitbox.width / 2
-    end
-end
-
--- move vertically, snap against solid tile
-function Player:moveY(dy, map)
-    if dy == 0 then return end
-    self.y = self.y + dy
-
-    -- check collision with solid tiles around hitbox
-    if not map then return end
-
-    local hb = self:getHitbox()
-    if map:rectCollides(hb) then
-        local th = map.tileHeight
-        if dy > 0 then
-            -- bottom edge hit a tile: align it to that tile's top edge
-            local tileY = math.floor((hb.y + hb.height) / th)
-            hb.y = tileY * th - hb.height
-        else
-            -- top edge hit a tile: align it to that tile's bottom edge
-            local tileY = math.floor(hb.y / th) + 1
-            hb.y = tileY * th
-        end
-        self.y = hb.y - self.hitbox.offsetY + self.hitbox.height / 2
-    end
-end
-
-function Player:getHitbox()
-    local hitbox = self.hitbox:getHitbox(self.x, self.y)
-    return hitbox
-end
-
--- flash player sprite to simulate damage
-function Player:flashDamage()
-    self.flashTimer = 1
-end
+return Player

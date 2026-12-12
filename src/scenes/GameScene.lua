@@ -1,11 +1,11 @@
-require "src.map"
-require "src.entities.player"
-require "src.entities.coin"
-require "src.collisionManager"
-require "src.entities.orc"
 local CONFIG = require "CONFIG"
 local EventBus = require "src.systems.EventBus"
 local EVENTS = require "src.data.EVENTS"
+local RESOURCES = require "resources"
+require "src.map"
+local Player = require "src.entities.Player"
+local Orc = require "src.entities.Orc"
+local ENTITIES = require "src.data.entities"
 
 local Scene = require "src.scenes.Scene"
 local GameScene = setmetatable({}, {__index = Scene})
@@ -22,50 +22,29 @@ function GameScene.new()
     self:load()
     self.isPaused = false
     
-
     return self
 end
 
-function GameScene:togglePause()
-    self.isPaused = not self.isPaused
-    EventBus.emit(EVENTS.pauseToggle, self.isPause)
-    if self.isPaused then
-        self:openHud("PauseHud")
-    else
-        self:openHud("GameHud")
-    end
-end
-
 function GameScene:load()
-    -- for pixel art game, we want to use nearest neighbor filter
-    self.coinCounter = 0
     self.map = Map.new()
 
     self.entities = {}
-    
-    self.player = Player.new(300, 400)
+
+    self.player = Player.new(self, 300, 300, 2)
     table.insert(self.entities, self.player)
+    table.insert(self.entities, Orc.new(self, 400, 300, ENTITIES.orc, 2))
+    table.insert(self.entities, Orc.new(self, 500, 300, ENTITIES.orc, 2))
 
-    local coin1 = Coin.new(400, 500)
-    table.insert(self.entities, coin1)
-    local coin2 = Coin.new(880, 520)
-    table.insert(self.entities, coin2)
-
-    local orc = Orc.new(600, 140)
-    table.insert(self.entities, orc)
-    
-    self.collisionManager = CollisionManager.new()
-
-    self.collisionManager:addCollision(self.player, coin1, function() self:collectCoin(coin1) end, true)
-    self.collisionManager:addCollision(self.player, coin2, function() self:collectCoin(coin2) end, true)
-    self.collisionManager:addCollision(self.player, orc, function() self.player:flashDamage() end, false)
 end
 
 function GameScene:update(dt)
+    -- before the pause
     Scene.update(self, dt)
+
     if self.isPaused then
         return
     end
+    -- everything below this is frozen during pause
 
     for i = #self.entities, 1, -1 do
         local object = self.entities[i]
@@ -77,7 +56,6 @@ function GameScene:update(dt)
         end
     end
     self.map:update(dt)
-    self.collisionManager:update(dt)
 end
 
 function GameScene:draw()
@@ -87,32 +65,30 @@ function GameScene:draw()
         self.entities[i]:draw()
     end
 
-    -- coin counter
-    love.graphics.print("Coins: " .. self.coinCounter, 10, 10)
-    
-
-    -- only drawn if debug is true
-    if CONFIG.debug == true then
-        for _, entity in ipairs(self.entities) do
-            if entity.hitbox then
-                self:drawHitbox(entity:getHitbox())
-            end
-        end
-    end
-
+    -- Hud must be on top of the game
     Scene.draw(self)
 end
 
-function GameScene:drawHitbox(hb)
-    love.graphics.setColor(hb.color)
-    love.graphics.rectangle("fill", hb.x, hb.y, hb.width, hb.height)
-    love.graphics.setColor(WHITE)
+function GameScene:keypressed(key)
+    if self.player and self.player.keypressed then
+        self.player:keypressed(key)
+    end
 end
 
--- collect coin
-function GameScene:collectCoin(coin)
-    coin:collect()
-    self.coinCounter = self.coinCounter + 1
+function GameScene:mousepressed(x, y, button)
+    if self.player and self.player.keypressed then
+        self.player.mousepressed(self, x, y, button)
+    end
+end
+
+function GameScene:togglePause()
+    self.isPaused = not self.isPaused
+    EventBus.emit(EVENTS.pauseToggle, self.isPause)
+    if self.isPaused then
+        self:openHud("PauseHud")
+    else
+        self:openHud("GameHud")
+    end
 end
 
 return GameScene

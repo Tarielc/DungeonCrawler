@@ -1,3 +1,5 @@
+require "src.CONSTANTS"
+
 local RESOURCES = require "resources"
 SceneManager = require "src.scenes.SceneManager"
 
