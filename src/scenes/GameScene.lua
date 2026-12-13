@@ -6,6 +6,7 @@ require "src.map"
 local Player = require "src.entities.Player"
 local Orc = require "src.entities.Orc"
 local ENTITIES = require "src.data.entities"
+local CollisionManager = require "src.collisionManager"
 
 local Scene = require "src.scenes.Scene"
 local GameScene = setmetatable({}, {__index = Scene})
@@ -31,9 +32,17 @@ function GameScene:load()
     self.entities = {}
 
     self.player = Player.new(self, 300, 300, 2)
+    local orc1 = Orc.new(self, 400, 500, ENTITIES.orc, 2)
+    local orc2 = Orc.new(self, 500, 500, ENTITIES.orc, 2)
+    
     table.insert(self.entities, self.player)
-    table.insert(self.entities, Orc.new(self, 400, 500, ENTITIES.orc, 2))
-    table.insert(self.entities, Orc.new(self, 500, 500, ENTITIES.orc, 2))
+    table.insert(self.entities, orc1)
+    table.insert(self.entities, orc2)
+
+    self.collisions = CollisionManager.new()
+    self.collisions:addSolidCollision(self.player, orc1, function() end, false)
+    self.collisions:addSolidCollision(self.player, orc2, function() end, false)
+    self.collisions:addSolidCollision(orc1, orc2, function() end, true)
 
 end
 
@@ -55,6 +64,8 @@ function GameScene:update(dt)
             table.remove(self.entities, i)
         end
     end
+    
+    self.collisions:update(dt)
     self.map:update(dt)
 end
 

@@ -1,4 +1,4 @@
-CollisionManager = {}
+local CollisionManager = {}
 CollisionManager.__index = CollisionManager
 
 function CollisionManager.new()
@@ -48,64 +48,53 @@ function CollisionManager:CheckCollision(obj1, obj2)
     return doesCollide
 end
 
-function CollisionManager:addCollision(objectA, objectB, callback, once)
+function CollisionManager:addOverlap(objectA, objectB, callback, once)
     local collision = {
         objectA = objectA,
         objectB = objectB,
         callback = callback,
-        once = once or false
+        once = once or false,
+        solid = false
     }
 
     table.insert(self.collisions, collision)
 end
 
--- like addCollision, but the objects can't overlap: objectA gets pushed out of objectB.
--- bothMove = true splits the push between them (e.g. two orcs bumping into each other).
--- callback is optional and runs whenever they touch.
-function CollisionManager:addSolidCollision(objectA, objectB, bothMove, callback)
+function CollisionManager:addSolidCollision(objectA, objectB, callback, bothMove)
     local collision = {
         objectA = objectA,
         objectB = objectB,
         callback = callback,
-        once = false,
+        bothMove = bothMove or true,
         solid = true,
-        bothMove = bothMove or false
     }
 
     table.insert(self.collisions, collision)
 end
 
--- move an entity by (dx, dy). Uses the entity's own moveX/moveY when it has them,
--- so being pushed still snaps against solid map tiles instead of going through walls.
-local function pushEntity(entity, dx, dy)
+function CollisionManager:pushEntity(entity, dx, dy)
     if entity.moveX and entity.moveY then
         entity:moveX(dx)
         entity:moveY(dy)
-    else
-        entity.x = entity.x + dx
-        entity.y = entity.y + dy
     end
 end
 
--- Solid collision: if mover overlaps obstacle, push mover out along the axis
--- where they overlap the least (the shortest way out). Returns true if they overlapped.
-function CollisionManager:resolveSolid(mover, obstacle, bothMove)
-    local a = mover:getHitbox()
-    local b = obstacle:getHitbox()
+function CollisionManager:resolveSolid(objectA, objectB, bothMove)
 
-    if not self:CheckCollision(a, b) then
+    local hitboxA = objectA:getHitbox()
+    local hitboxB = objectB:getHitbox()
+
+    if not self:CheckCollision(hitboxA, hitboxB) then
         return false
     end
 
-    -- how deep the two rectangles are inside each other on each axis
-    local overlapX = math.min(a.x + a.width, b.x + b.width) - math.max(a.x, b.x)
-    local overlapY = math.min(a.y + a.height, b.y + b.height) - math.max(a.y, b.y)
+    local overlapX = math.min(hitboxA.x + hitboxA.width, hitboxB.x + hitboxB.width) - math.max(hitboxA.x, hitboxB.x)
+    local overlapY = math.min(hitboxA.y + hitboxA.height, hitboxB.y + hitboxB.height) - math.max(hitboxA.y, hitboxB.y)
 
-    -- which way to push: away from the obstacle's center
-    local dirX = (a.x + a.width / 2 < b.x + b.width / 2) and -1 or 1
-    local dirY = (a.y + a.height / 2 < b.y + b.height / 2) and -1 or 1
 
-    -- only push along the smaller overlap, so the mover slides along the other axis
+    local dirX = (hitboxA.x + hitboxA.width / 2 < hitboxB.x + hitboxB.width / 2) and -1 or 1
+    local dirY = (hitboxA.y + hitboxA.height / 2 < hitboxB.y + hitboxB.height / 2) and -1 or 1
+
     local pushX, pushY = 0, 0
     if overlapX < overlapY then
         pushX = overlapX * dirX
@@ -114,13 +103,16 @@ function CollisionManager:resolveSolid(mover, obstacle, bothMove)
     end
 
     if bothMove then
-        pushEntity(mover, pushX / 2, pushY / 2)
-        pushEntity(obstacle, -pushX / 2, -pushY / 2)
-    else
-        pushEntity(mover, pushX, pushY)
+        self:pushEntity(objectA, pushX/2, pushY/2)
+        self:pushEntity(objectB, -pushX/2, -pushY/2)
+    elseif objectB.moveX then
+        self:pushEntity(objectB, -pushX, -pushY)
+    elseif objectA.moveX then
+        self:pushEntity(objectA, pushX, pushY)
     end
 
     return true
 end
+
 
 return CollisionManager
