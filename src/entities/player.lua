@@ -19,6 +19,7 @@ end
 
 function Player:keypressed(key)
     if key == "e" then
+        self.animation:play("simpleAattack")
         self.combat:swing()
     end
 end

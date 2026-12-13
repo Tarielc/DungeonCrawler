@@ -74,8 +74,8 @@ local ENTITIES = {
             }
         },
         statemachine = {
-            walkSpeed = 100,
-            chaseSpeed = 200,
+            walkSpeed = 70,
+            chaseSpeed = 120,
             chaseRange = 200,
             stopChaseRange = 300,
             attackRange = 20
