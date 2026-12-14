@@ -1,12 +1,12 @@
-local STATES = require "src.data.states"
+local STATES = require "src.data.foe_states"
 
-local StateMachine = {}
-StateMachine.__index = StateMachine
+local FoeStateMachine = {}
+FoeStateMachine.__index = FoeStateMachine
 
-function StateMachine.new(parent, config, target)
+function FoeStateMachine.new(parent, config, target)
 
     local self = {}
-    setmetatable(self, StateMachine)
+    setmetatable(self, FoeStateMachine)
 
     self.parent = parent
 
@@ -30,7 +30,7 @@ function StateMachine.new(parent, config, target)
 end
 
 
-function StateMachine:update(dt)
+function FoeStateMachine:update(dt)
     self.stateTime = self.stateTime + dt
     self.distanceToTarget = self:countDistance()
 
@@ -50,13 +50,13 @@ function StateMachine:update(dt)
 end
 
 ---------------- Idle State ----------------
-function StateMachine:enterIdle()
+function FoeStateMachine:enterIdle()
     self.currState = STATES.IDLE
-    self.parent.animation:play("idle")
+    self.parent:play("idle")
     self.direction = nil
     self.stateTime = 0
 end
-function StateMachine:updateIdle(dt)
+function FoeStateMachine:updateIdle(dt)
     if self.distanceToTarget and self.distanceToTarget <= self.chaseRange then
         self:enterChase()
     elseif self.stateTime > 2 then
@@ -64,13 +64,13 @@ function StateMachine:updateIdle(dt)
     end
 end
 ---------------- Wander State ----------------
-function StateMachine:enterWander()
+function FoeStateMachine:enterWander()
     self.currState = STATES.WANDER
     self.stateTime = 0
-    self.parent.animation:play("run")
+    self.parent:play("run")
     self.direction = math.random() * math.pi * 2
 end
-function StateMachine:updateWander(dt)
+function FoeStateMachine:updateWander(dt)
     local hitWall = self:movement(dt, self.walkSpeed)
     if hitWall then
         self:enterIdle()
@@ -81,14 +81,14 @@ function StateMachine:updateWander(dt)
     end
 end
 ---------------- Chase State ----------------
-function StateMachine:enterChase()
+function FoeStateMachine:enterChase()
     self.currState = STATES.CHASE
     self.stateTime = 0
     self.aimTimer = 0
-    self.parent.animation:play("run")
+    self.parent:play("run")
     self.direction = self:countDirectionToPlayer()
 end
-function StateMachine:updateChase(dt)
+function FoeStateMachine:updateChase(dt)
     if not self.distanceToTarget then
         self:enterIdle()
         return
@@ -109,45 +109,45 @@ function StateMachine:updateChase(dt)
     end
 end
 ---------------- Attack State ----------------
-function StateMachine:enterAttack()
+function FoeStateMachine:enterAttack()
     self.currState = STATES.ATTACK
     self.stateTime = 0
     self.direction = nil
     self.parent:swing()
     self.parent:play("simpleAattack")
 end
-function StateMachine:updateAttack(dt)
+function FoeStateMachine:updateAttack(dt)
     if not self.parent:isAttacking() then
         self:enterChase()
     end
 end
 ---------------- Hurt State ----------------
-function StateMachine:enterHurt(dmg)
+function FoeStateMachine:enterHurt(dmg)
     self.currState = STATES.HURT
     self.stateTime = 0
     self.direction = nil
     self.parent:play("hurt")
 end
-function StateMachine:updateHurt(dt)
+function FoeStateMachine:updateHurt(dt)
     if self.parent:isInvulnerable() then
-        self:enterIdle()
+        self:enterChase()
     end
 end
 ---------------- Death State ----------------
-function StateMachine:enterDeath()
+function FoeStateMachine:enterDeath()
     self.currState = STATES.DEATH
     self.stateTime = 0
     self.parent:play("death")
     self.parent:kill()
 end
-function StateMachine:updateDeath(dt)
+function FoeStateMachine:updateDeath(dt)
     if self.stateTime > self.deathFadeTime then
         self.parent:flagDestroyed()
     end
 end
 
 ---------------- Helper functions ----------------
-function StateMachine:countDistance()
+function FoeStateMachine:countDistance()
     if not self.target then
         return nil
     end
@@ -161,7 +161,7 @@ function StateMachine:countDistance()
 
     return math.sqrt(dx * dx + dy * dy)
 end
-function StateMachine:countDirectionToPlayer()
+function FoeStateMachine:countDirectionToPlayer()
 
     local px = self.parent.x
     local py = self.parent.y
@@ -185,7 +185,7 @@ function StateMachine:countDirectionToPlayer()
 end
 
 -- Orc movement control, returns true if a wall was hit
-function StateMachine:movement(dt, speed)
+function FoeStateMachine:movement(dt, speed)
     if not self.direction then return false end
 
     self:updateFacing()
@@ -199,7 +199,7 @@ function StateMachine:movement(dt, speed)
     return collides and true or false
 end
 
-function StateMachine:updateFacing()
+function FoeStateMachine:updateFacing()
     local vx = math.cos(self.direction)
     if vx > 0 then
         self.parent.facing = 1
@@ -208,4 +208,4 @@ function StateMachine:updateFacing()
     end
 end
 
-return StateMachine
+return FoeStateMachine

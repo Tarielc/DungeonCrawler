@@ -1,5 +1,5 @@
 local Entity = require "src.entities.Entity"
-local StateMachine       = require "src.components.StateMachine"
+local FoeStateMachine       = require "src.components.FoeStateMachine"
 local Foe = setmetatable({}, Entity)
 Foe.__index = Foe
 
@@ -8,7 +8,7 @@ function Foe.new(scene, x, y, config, scale)
 
     Entity.init(self, scene, x, y, config, scale)
 
-    self.statemachine = StateMachine.new(self, config.statemachine, self.parentScene.player)
+    self.statemachine = FoeStateMachine.new(self, config.statemachine, self.parentScene.player)
     
     self:load()
 

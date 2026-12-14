@@ -1,4 +1,4 @@
-local STATES = {
+local FOE_STATES = {
     IDLE = 0,
     WANDER = 1,
     CHASE = 2,
@@ -7,4 +7,4 @@ local STATES = {
     DEATH = 5,
 }
 
-return STATES
+return FOE_STATES

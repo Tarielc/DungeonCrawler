@@ -1,5 +1,6 @@
 local Entity = require "src.entities.Entity"
 local ENTITIES = require "src.data.entities"
+local PlayerStateMachine = require "src.components.PlayerStateMachine"
 local Player = setmetatable({}, Entity)
 Player.__index = Player
 
@@ -7,6 +8,8 @@ function Player.new(scene, x, y, scale)
     local self = setmetatable({}, Player)
 
     Entity.init(self, scene, x, y, ENTITIES.player, scale)
+
+    self.statemachine = PlayerStateMachine.new(self, ENTITIES.player.statemachine)
 
     self:load()
 
@@ -18,10 +21,22 @@ function Player:load()
 end
 
 function Player:keypressed(key)
-    if key == "e" then
-        self.animation:play("simpleAattack")
-        self.combat:swing()
+    self.statemachine:keypressed(key)
+end
+
+function Player:update(dt)
+    self.statemachine:update(dt)
+    Entity.update(self, dt)
+end
+
+function Player:takeDamage(dmg)
+    local damaged, lethal = Entity.takeDamage(self, dmg)
+    if lethal then
+        self.statemachine:enterDeath()
+    elseif damaged then
+        self.statemachine:enterHurt()
     end
+    return damaged, lethal
 end
 
 -- Control PLAYERNO movement
@@ -48,7 +63,6 @@ function Player:movement(dt)
 
     if move_v ~= 0 or move_h ~= 0 then
         -- play animation
-        self.animation:play("run")
         -- set facing direction
         if move_h ~= 0 then
             self.facing = (move_h > 0) and 1 or -1
@@ -59,9 +73,9 @@ function Player:movement(dt)
         local dy = math.sin(direction) * self.speed * dt
         self:moveX(dx)
         self:moveY(dy)
+        return true
     else
-        -- if no movement input, play idle animation
-        self.animation:play("idle")
+        return false
     end
 end
 

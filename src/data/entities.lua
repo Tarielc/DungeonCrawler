@@ -9,7 +9,7 @@ local ENTITIES = {
                 {animKey = "simpleAattack", startFrame = 19, endFrame = 24, duration = 0.6, loop = false, priority = 5},
                 {animKey = "heavyAttack",   startFrame = 28, endFrame = 33, duration = 0.7, loop = false, priority = 5},
                 {animKey = "shoot",         startFrame = 37, endFrame = 46, duration = 0.9, loop = false, priority = 5},
-                {animKey = "hurt",          startFrame = 46, endFrame = 49, duration = 0.6, loop = false, priority = 10},
+                {animKey = "hurt",          startFrame = 46, endFrame = 49, duration = 0.4, loop = false, priority = 10},
                 {animKey = "death",         startFrame = 55, endFrame = 59, duration = 1.3, loop = false, priority = 15},
             }
         },
@@ -37,6 +37,9 @@ local ENTITIES = {
                 color = {0.75, 0.65, 0.13, 0.7}
             }
         },
+        statemachine = {
+            deathFadeTime = 2.0
+        },
         health = {
             maxHp = 100,
             invulnerabilityTime = 1.0,
@@ -51,7 +54,7 @@ local ENTITIES = {
                 {animKey = "run",           startFrame = 9,  endFrame = 17, duration = 1.0, loop = true},
                 {animKey = "simpleAattack", startFrame = 16, endFrame = 22, duration = 0.7, loop = false, priority = 5},
                 {animKey = "heavyAttack",   startFrame = 24, endFrame = 30, duration = 0.7, loop = false, priority = 5},
-                {animKey = "hurt",          startFrame = 32, endFrame = 36, duration = 0.9, loop = false, priority = 10},
+                {animKey = "hurt",          startFrame = 32, endFrame = 36, duration = 0.4, loop = false, priority = 10},
                 {animKey = "death",         startFrame = 40, endFrame = 44, duration = 0.6, loop = false, priority = 15},
             }
         },
