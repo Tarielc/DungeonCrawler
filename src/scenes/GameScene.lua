@@ -68,7 +68,12 @@ function GameScene:update(dt)
         if object.destroyed then
             self:destroyEntity(object, i)
         end
-    end
+
+        -- simple win condidition
+        if object == self.player and #self.entities == 1 then
+            print("WON!")
+        end
+ end
     
     self.collisions:update(dt)
     self.map:update(dt)
