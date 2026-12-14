@@ -24,6 +24,7 @@ local ENTITIES = {
             speed = 200
         },
         combat = {
+            damage = 30,
             animationKey = "simpleAattack",
             windupTime = 0.2,
             openTime = 0.3,
@@ -35,6 +36,10 @@ local ENTITIES = {
                 offsetY = 0,
                 color = {0.75, 0.65, 0.13, 0.7}
             }
+        },
+        health = {
+            maxHp = 100,
+            invulnerabilityTime = 1.0,
         }
     },
     orc = {
@@ -61,6 +66,7 @@ local ENTITIES = {
             speed = 200,
         },
         combat = {
+            damage = 10,
             animationKey = "simpleAattack",
             windupTime = 0.2,
             openTime = 0.3,
@@ -78,7 +84,12 @@ local ENTITIES = {
             chaseSpeed = 120,
             chaseRange = 200,
             stopChaseRange = 300,
-            attackRange = 20
+            attackRange = 20,
+            deathFadeTime = 2
+        },
+        health = {
+            maxHp = 100,
+            invulnerabilityTime = 1.0,
         }
     },
     skeleton = {
@@ -106,6 +117,7 @@ local ENTITIES = {
             speed = 200,
         },
         combat = {
+            damage = 30,
             animationKey = "simpleAattack",
             windupTime = 0.2,
             openTime = 0.3,
@@ -123,7 +135,12 @@ local ENTITIES = {
             chaseSpeed = 120,
             chaseRange = 200,
             stopChaseRange = 300,
-            attackRange = 20
+            attackRange = 20,
+            deathFadeTime = 2
+        },
+        health = {
+            maxHp = 100,
+            invulnerabilityTime = 1.0,
         }
     },
 }

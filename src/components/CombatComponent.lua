@@ -11,11 +11,13 @@ function CombatComponent.new(config, parent)
 
     self.parent = parent
 
+    self.damage = config.damage
     self.animName = config.animationKey
     self.windupTime = config.windupTime
     self.openTime = config.openTime
     self.cooldownTime = config.cooldownTime
     self.hitbox = Hitbox.new(config.hitbox, self.parent.scale)
+    self.alreadyHit = {}
     
     self.isSwinging = false
     self.doesDamage = false
@@ -31,6 +33,20 @@ function CombatComponent:swing()
 
     self.isSwinging = true
     self.currentTime = 0
+    self.alreadyHit = {}
+end
+
+function CombatComponent:checkHits(entities, cm)
+    if not self.doesDamage or self.parent:isDead() then return end
+
+    local hb = self:getHitbox()
+    for _, e in ipairs(entities) do
+        if e ~= self.parent and not self.alreadyHit[e] and e.takeDamage
+            and cm:CheckCollision(hb, e:getHitbox()) then
+                self.alreadyHit[e] = true
+                e:takeDamage(self.damage)
+        end
+    end
 end
 
 function CombatComponent:update(dt)

@@ -63,6 +63,8 @@ function GameScene:update(dt)
         local object = self.entities[i]
         object:update(dt, self.map)
 
+        object.combat:checkHits(self.entities, self.collisions)
+
         if object.destroyed then
             object:destroy()
             table.remove(self.entities, i)

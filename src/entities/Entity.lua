@@ -1,5 +1,6 @@
 local AnimationComponent = require "src.components.AnimationComponent"
 local CombatComponent    = require "src.components.CombatComponent"
+local HealthComponent    = require "src.components.HealthComponent"
 local Hitbox             = require "src.hitbox"
 local RESOURCES          = require "resources"
 local CONFIG             = require "CONFIG"
@@ -21,6 +22,9 @@ function Entity:init(scene, x, y, config, scale)
 
     assert(type(config) == "table", "[Entity] Expected a config table.")
 
+    -- utils
+    self.destroyed = false
+
     -- general
     self.parentScene = scene
     self.index = config.index
@@ -37,8 +41,32 @@ function Entity:init(scene, x, y, config, scale)
     self.hitbox = Hitbox.new(config.hitbox, self.scale)
     -- combat
     self.combat = CombatComponent.new(self.config.combat, self)
+    -- health
+    self.health = HealthComponent.new(self.config.health, self)
+    self.dead = false
 end
 
+function Entity:takeDamage(dmg)
+    return self.health:takeDamage(dmg)
+end
+function Entity:isAttacking()
+    return self.combat.isSwinging or self.combat.isCooldown
+end
+function Entity:isDead()
+    return self.health.dead
+end
+function Entity:swing()
+    local swung = self.combat:swing()
+end
+function Entity:play(animKey)
+    self.animation:play(animKey)
+end
+function Entity:isInvulnerable()
+    return self.health.invTimer > 0
+end
+function Entity:kill()
+    self.health:kill()
+end
 -- animations of the current entity
 function Entity:createAnimations()
     assert(
@@ -72,12 +100,16 @@ function Entity:getHitbox()
 end
 
 function Entity:update(dt)
-    self:movement(dt)
     if self.animation then
         self.animation:update(dt)
     end
+    if self:isDead() then return end
+    self:movement(dt)
     if self.combat then
         self.combat:update(dt)
+    end
+    if self.health then
+        self.health:update(dt)
     end
 end
 
@@ -157,6 +189,15 @@ function Entity:moveY(dy)
         self.y = hb.y - self.hitbox.offsetY + self.hitbox.height / 2
     end
     return mapCollides
+end
+
+function Entity:flagDestroyed()
+    self.destroyed = true
+end
+
+function Entity:destroy()
+    -- remove from entities table
+    -- remove from collisions
 end
 
 return Entity

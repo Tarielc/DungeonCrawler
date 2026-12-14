@@ -19,11 +19,21 @@ function Foe:load()
     
 end
 
+function Foe:takeDamage(dmg)
+    local damaged, lethal = Entity.takeDamage(self, dmg)
+    if lethal then
+        self.statemachine:enterDeath()
+    elseif damaged then
+        self.statemachine:enterHurt()
+    end
+    return damaged, lethal
+end
+
 function Foe:update(dt)
-    Entity.update(self, dt)
     if self.statemachine then
         self.statemachine:update(dt)
     end
+    Entity.update(self, dt)
 end
 
 return Foe

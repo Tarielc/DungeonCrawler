@@ -19,6 +19,7 @@ function StateMachine.new(parent, config, target)
     self.attackRange = config.attackRange
     self.chaseRange = config.chaseRange
     self.stopChaseRange = config.stopChaseRange
+    self.deathFadeTime = config.deathFadeTime
 
     self.stateTime = 0
     self.aimTimer = 0
@@ -41,6 +42,10 @@ function StateMachine:update(dt)
         self:updateChase(dt)
     elseif self.currState == STATES.ATTACK then
         self:updateAttack(dt)
+    elseif self.currState == STATES.HURT then
+        self:updateHurt(dt)
+    elseif self.currState == STATES.DEATH then
+        self:updateDeath(dt)
     end
 end
 
@@ -108,14 +113,39 @@ function StateMachine:enterAttack()
     self.currState = STATES.ATTACK
     self.stateTime = 0
     self.direction = nil
-    self.parent.combat:swing()
-    self.parent.animation:play(self.parent.combat.animName)
+    self.parent:swing()
+    self.parent:play("simpleAattack")
 end
 function StateMachine:updateAttack(dt)
-    if not self.parent.combat.isSwinging and not self.parent.combat.isCooldown then
+    if not self.parent:isAttacking() then
         self:enterChase()
     end
 end
+---------------- Hurt State ----------------
+function StateMachine:enterHurt(dmg)
+    self.currState = STATES.HURT
+    self.stateTime = 0
+    self.direction = nil
+    self.parent:play("hurt")
+end
+function StateMachine:updateHurt(dt)
+    if self.parent:isInvulnerable() then
+        self:enterIdle()
+    end
+end
+---------------- Death State ----------------
+function StateMachine:enterDeath()
+    self.currState = STATES.DEATH
+    self.stateTime = 0
+    self.parent:play("death")
+    self.parent:kill()
+end
+function StateMachine:updateDeath(dt)
+    if self.stateTime > self.deathFadeTime then
+        self.parent:flagDestroyed()
+    end
+end
+
 ---------------- Helper functions ----------------
 function StateMachine:countDistance()
     if not self.target then
