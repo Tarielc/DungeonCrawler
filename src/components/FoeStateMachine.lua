@@ -1,4 +1,6 @@
 local STATES = require "src.data.foe_states"
+local SFX_LIST = require "src.data.sfx_list"
+local AudioManager = require "src.systems.AudioManager"
 
 local FoeStateMachine = {}
 FoeStateMachine.__index = FoeStateMachine
@@ -127,6 +129,7 @@ function FoeStateMachine:enterHurt(dmg)
     self.stateTime = 0
     self.direction = nil
     self.parent:play("hurt")
+    AudioManager:playSfx(SFX_LIST.entities.hurt)
 end
 function FoeStateMachine:updateHurt(dt)
     if self.parent:isInvulnerable() then

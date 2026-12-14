@@ -41,6 +41,8 @@ function Entity:init(scene, x, y, config, scale)
     self.hitbox = Hitbox.new(config.hitbox, self.scale)
     -- combat
     self.combat = CombatComponent.new(self.config.combat, self)
+    -- statemachine (should be registered by player and foe)
+    self.statemachine = nil
     -- health
     self.health = HealthComponent.new(self.config.health, self)
     self.dead = false
@@ -110,6 +112,9 @@ function Entity:update(dt)
     end
     if self.health then
         self.health:update(dt)
+    end
+    if self.statemachine then
+        self.statemachine:update(dt)
     end
 end
 
@@ -198,6 +203,11 @@ end
 function Entity:destroy()
     -- remove from entities table
     -- remove from collisions
+    self.animation = nil
+    self.hitbox = nil
+    self.statemachine = nil
+    self.combat = nil
+    self.health = nil
 end
 
 return Entity

@@ -1,4 +1,6 @@
 local PLAYER_STATES = require "src.data.player_states"
+local SFX_LIST = require "src.data.sfx_list"
+local AudioManager = require "src.systems.AudioManager"
 
 local PlayerStateMachine = {}
 PlayerStateMachine.__index = PlayerStateMachine
@@ -86,6 +88,7 @@ function PlayerStateMachine:enterHurt(dmg)
     self.currState = PLAYER_STATES.HURT
     self.stateTime = 0
     self.parent:play("hurt")
+    AudioManager:playSfx(SFX_LIST.entities.hurt)
 end
 function PlayerStateMachine:updateHurt(dt)
     if self.parent:isInvulnerable() then
