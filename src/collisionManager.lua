@@ -10,6 +10,15 @@ function CollisionManager.new()
     return self
 end
 
+function CollisionManager:removeCollisionsFor(object)
+    for i = #self.collisions, 1, -1 do
+        local c = self.collisions[i]
+        if c.objectA == object or c.objectB == object then
+            table.remove(self.collisions, i)
+        end
+    end
+end
+
 function CollisionManager:update(dt)
     for i = #self.collisions, 1, -1 do
         local c = self.collisions[i]

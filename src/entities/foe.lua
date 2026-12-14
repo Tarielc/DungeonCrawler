@@ -29,11 +29,11 @@ function Foe:takeDamage(dmg)
     return damaged, lethal
 end
 
-function Foe:update(dt)
-    if self.statemachine then
-        self.statemachine:update(dt)
-    end
-    Entity.update(self, dt)
-end
+-- function Foe:update(dt)
+--     if self.statemachine then
+--         self.statemachine:update(dt)
+--     end
+--     Entity.update(self, dt)
+-- end
 
 return Foe

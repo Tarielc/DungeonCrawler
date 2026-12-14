@@ -66,13 +66,18 @@ function GameScene:update(dt)
         object.combat:checkHits(self.entities, self.collisions)
 
         if object.destroyed then
-            object:destroy()
-            table.remove(self.entities, i)
+            self:destroyEntity(object, i)
         end
     end
     
     self.collisions:update(dt)
     self.map:update(dt)
+end
+
+function GameScene:destroyEntity(entity, index)
+    table.remove(self.entities, index)
+    self.collisions:removeCollisionsFor(entity)
+    entity:destroy()
 end
 
 function GameScene:draw()

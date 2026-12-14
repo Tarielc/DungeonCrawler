@@ -105,7 +105,6 @@ function Entity:update(dt)
     if self.animation then
         self.animation:update(dt)
     end
-    if self:isDead() then return end
     
     if self.combat then
         self.combat:update(dt)

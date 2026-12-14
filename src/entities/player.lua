@@ -24,10 +24,10 @@ function Player:keypressed(key)
     self.statemachine:keypressed(key)
 end
 
-function Player:update(dt)
-    self.statemachine:update(dt)
-    Entity.update(self, dt)
-end
+-- function Player:update(dt)
+--     self.statemachine:update(dt)
+--     Entity.update(self, dt)
+-- end
 
 function Player:takeDamage(dmg)
     local damaged, lethal = Entity.takeDamage(self, dmg)
@@ -62,6 +62,7 @@ function Player:movement(dt)
     local direction = math.atan2(move_v, move_h)
 
     if move_v ~= 0 or move_h ~= 0 then
+        self.statemachine:enterMove()
         -- play animation
         -- set facing direction
         if move_h ~= 0 then
