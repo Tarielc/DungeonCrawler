@@ -1,10 +1,10 @@
 local Entity = require "src.entities.Entity"
 local StateMachine       = require "src.components.StateMachine"
-local Orc = setmetatable({}, Entity)
-Orc.__index = Orc
+local Foe = setmetatable({}, Entity)
+Foe.__index = Foe
 
-function Orc.new(scene, x, y, config, scale)
-    local self = setmetatable({}, Orc)
+function Foe.new(scene, x, y, config, scale)
+    local self = setmetatable({}, Foe)
 
     Entity.init(self, scene, x, y, config, scale)
 
@@ -15,15 +15,15 @@ function Orc.new(scene, x, y, config, scale)
     return self
 end
 
-function Orc:load()
+function Foe:load()
     
 end
 
-function Orc:update(dt)
+function Foe:update(dt)
     Entity.update(self, dt)
     if self.statemachine then
         self.statemachine:update(dt)
     end
 end
 
-return Orc
+return Foe

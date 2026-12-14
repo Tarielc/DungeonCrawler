@@ -53,6 +53,8 @@ function CombatComponent:update(dt)
         self.isCooldown = false
         self.doesDamage = false
     end
+
+    self.hitbox:update(dt)
 end
 
 function CombatComponent:getHitbox()

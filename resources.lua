@@ -53,6 +53,7 @@ function RESOURCES.loadGame()
     love.graphics.setDefaultFilter("nearest", "nearest")
     RESOURCES.sprites[ENTITIES.player.index] = love.graphics.newImage("assets/sprites/soldier.png")
     RESOURCES.sprites[ENTITIES.orc.index] = love.graphics.newImage("assets/sprites/orc.png")
+    RESOURCES.sprites[ENTITIES.skeleton.index] = love.graphics.newImage("assets/sprites/skeleton.png")
     RESOURCES.sprites.coin = love.graphics.newImage("assets/sprites/coin.png")
 end
 
@@ -61,6 +62,8 @@ function RESOURCES.unloadGame()
     RESOURCES.sprites[ENTITIES.player.index] = nil
     RESOURCES.sprites[ENTITIES.orc.index]:release()
     RESOURCES.sprites[ENTITIES.orc.index] = nil
+    RESOURCES.sprites[ENTITIES.skeleton.index]:release()
+    RESOURCES.sprites[ENTITIES.skeleton.index] = nil
     RESOURCES.sprites.coin:release()
     RESOURCES.sprites.coin = nil
 end

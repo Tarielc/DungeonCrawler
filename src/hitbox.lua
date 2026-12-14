@@ -17,6 +17,11 @@ function Hitbox.new(hitbox, scale)
     return self
 end
 
+function Hitbox:update(dt)
+    -- for moving hitbox
+    -- self.offsetX = self.offsetX - 20 * dt
+end
+
 -- collision hitbox translated from center origin to top-left origin
 function Hitbox:getHitbox(x, y, facing)
     local facing = facing or 1

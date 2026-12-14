@@ -4,7 +4,7 @@ local EVENTS = require "src.data.EVENTS"
 local RESOURCES = require "resources"
 require "src.map"
 local Player = require "src.entities.Player"
-local Orc = require "src.entities.Orc"
+local Foe = require "src.entities.foe"
 local ENTITIES = require "src.data.entities"
 local CollisionManager = require "src.collisionManager"
 
@@ -32,17 +32,21 @@ function GameScene:load()
     self.entities = {}
 
     self.player = Player.new(self, 300, 300, 2)
-    local orc1 = Orc.new(self, 400, 500, ENTITIES.orc, 2)
-    local orc2 = Orc.new(self, 500, 500, ENTITIES.orc, 2)
+    local orc1 = Foe.new(self, 400, 500, ENTITIES.orc, 2)
+    local orc2 = Foe.new(self, 500, 500, ENTITIES.orc, 2)
+    local skeleton = Foe.new(self, 600, 500, ENTITIES.skeleton, 2)
     
     table.insert(self.entities, self.player)
     table.insert(self.entities, orc1)
     table.insert(self.entities, orc2)
+    table.insert(self.entities, skeleton)
 
     self.collisions = CollisionManager.new()
     self.collisions:addSolidCollision(self.player, orc1, function() end, false)
     self.collisions:addSolidCollision(self.player, orc2, function() end, false)
     self.collisions:addSolidCollision(orc1, orc2, function() end, true)
+    self.collisions:addSolidCollision(orc1, skeleton, function() end, true)
+    self.collisions:addSolidCollision(orc2, skeleton, function() end, true)
 
 end
 
@@ -88,7 +92,7 @@ function GameScene:keypressed(key)
 end
 
 function GameScene:mousepressed(x, y, button)
-    if self.player and self.player.keypressed then
+    if self.player and self.player.mousepressed then
         self.player.mousepressed(self, x, y, button)
     end
 end
