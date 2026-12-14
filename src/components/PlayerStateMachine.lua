@@ -47,7 +47,7 @@ end
 
 function PlayerStateMachine:keypressed(key)
     if self.currState == PLAYER_STATES.IDLE or self.currState == PLAYER_STATES.RUN then
-        if key == "e" then
+        if key == "e" and not self.parent:onCooldown() then
             self:enterAttack()
         end
     end
@@ -79,7 +79,7 @@ function PlayerStateMachine:enterAttack()
     self.parent:play("simpleAattack")
 end
 function PlayerStateMachine:updateAttack(dt)
-    if not self.parent:isAttacking() then
+    if self.parent:isAnimationFinished() then
         self:enterIdle()
     end
 end
@@ -91,7 +91,7 @@ function PlayerStateMachine:enterHurt(dmg)
     AudioManager:playSfx(SFX_LIST.entities.hurt)
 end
 function PlayerStateMachine:updateHurt(dt)
-    if self.parent:isInvulnerable() then
+    if not self.parent:isStunned() then
         self:enterIdle()
     end
 end

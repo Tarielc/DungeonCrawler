@@ -97,7 +97,7 @@ function FoeStateMachine:updateChase(dt)
     end
     self:movement(dt, self.chaseSpeed)
 
-    if self.distanceToTarget <= self.attackRange then
+    if self.distanceToTarget <= self.attackRange and not self.parent:onCooldown() then
         self:enterAttack()
     elseif self.distanceToTarget > self.stopChaseRange then
         self:enterIdle()
@@ -119,8 +119,8 @@ function FoeStateMachine:enterAttack()
     self.parent:play("simpleAattack")
 end
 function FoeStateMachine:updateAttack(dt)
-    if not self.parent:isAttacking() then
-        self:enterChase()
+    if self.parent:isAnimationFinished() then
+        self:enterIdle()
     end
 end
 ---------------- Hurt State ----------------
@@ -132,7 +132,7 @@ function FoeStateMachine:enterHurt(dmg)
     AudioManager:playSfx(SFX_LIST.entities.hurt)
 end
 function FoeStateMachine:updateHurt(dt)
-    if self.parent:isInvulnerable() then
+    if not self.parent:isStunned() and self.parent:isAnimationFinished() then
         self:enterChase()
     end
 end

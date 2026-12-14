@@ -31,7 +31,7 @@ function GameScene:load()
 
     self.entities = {}
 
-    self.player = Player.new(self, 300, 300, 2)
+    self.player = Player.new(self, 300, 200, 2)
     local orc1 = Foe.new(self, 400, 500, ENTITIES.orc, 2)
     local orc2 = Foe.new(self, 500, 500, ENTITIES.orc, 2)
     local skeleton = Foe.new(self, 600, 500, ENTITIES.skeleton, 2)
@@ -77,6 +77,9 @@ end
 function GameScene:destroyEntity(entity, index)
     table.remove(self.entities, index)
     self.collisions:removeCollisionsFor(entity)
+    if entity.index == "player" then
+        self.player = nil
+    end
     entity:destroy()
 end
 
@@ -99,6 +102,7 @@ function GameScene:keypressed(key)
 end
 
 function GameScene:mousepressed(x, y, button)
+    Scene.mousepressed(self, x, y, button)
     if self.player and self.player.mousepressed then
         self.player.mousepressed(self, x, y, button)
     end

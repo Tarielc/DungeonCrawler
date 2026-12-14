@@ -48,6 +48,15 @@ function Entity:init(scene, x, y, config, scale)
     self.dead = false
 end
 
+function Entity:isAnimationFinished()
+    return self.animation.finished
+end
+function Entity:onCooldown()
+    return self.combat.isCooldown
+end
+function Entity:isStunned()
+    return self.combat.isStunned
+end
 function Entity:takeDamage(dmg)
     return self.health:takeDamage(dmg)
 end
@@ -64,7 +73,7 @@ function Entity:play(animKey)
     self.animation:play(animKey)
 end
 function Entity:isInvulnerable()
-    return self.health.invTimer > 0
+    return self.health.isInvulnerable
 end
 function Entity:kill()
     self.health:kill()
@@ -136,6 +145,17 @@ function Entity:draw()
             love.graphics.setColor(WHITE)
             love.graphics.circle("fill", self.x, self.y, 2)
         end
+
+        local previousFont = love.graphics.getFont()
+        local currentFont = RESOURCES.fonts.debugFont
+        love.graphics.setFont(currentFont)
+            local text = "state: "..tostring(self.statemachine.currState)
+            local tw = currentFont:getWidth(text)
+            love.graphics.print(text, self.x - tw / 2, self.y + self.hitbox.height / 2)
+            local text2 = self.health.currHp.."/"..self.health.maxHp
+            local tw2 = currentFont:getWidth(text2)
+            love.graphics.print(text2, self.x - tw2 / 2, self.y - self.hitbox.height)
+        love.graphics.setFont(previousFont)
     end
 end
 

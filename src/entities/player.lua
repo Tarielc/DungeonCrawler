@@ -1,5 +1,7 @@
 local Entity = require "src.entities.Entity"
 local ENTITIES = require "src.data.entities"
+local EventBus = require "src.systems.EventBus"
+local EVENTS = require "src.data.events"
 local PlayerStateMachine = require "src.components.PlayerStateMachine"
 local Player = setmetatable({}, Entity)
 Player.__index = Player
@@ -21,7 +23,9 @@ function Player:load()
 end
 
 function Player:keypressed(key)
-    self.statemachine:keypressed(key)
+    if self.statemachine then
+        self.statemachine:keypressed(key)
+    end
 end
 
 -- function Player:update(dt)
@@ -33,8 +37,10 @@ function Player:takeDamage(dmg)
     local damaged, lethal = Entity.takeDamage(self, dmg)
     if lethal then
         self.statemachine:enterDeath()
+        EventBus.emit(EVENTS.PlayerDeath)
     elseif damaged then
         self.statemachine:enterHurt()
+        EventBus.emit(EVENTS.PlayerHurt, self.health.currHp / self.health.maxHp)
     end
     return damaged, lethal
 end

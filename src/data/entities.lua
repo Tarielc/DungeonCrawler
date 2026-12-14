@@ -43,6 +43,7 @@ local ENTITIES = {
         health = {
             maxHp = 100,
             invulnerabilityTime = 1.0,
+            stunTime = 1.0
         }
     },
     orc = {
@@ -73,7 +74,7 @@ local ENTITIES = {
             animationKey = "simpleAattack",
             windupTime = 0.2,
             openTime = 0.3,
-            cooldownTime = 0.2,
+            cooldownTime = 1.0,
             hitbox = {
                 width = 12,
                 height = 16,
@@ -83,16 +84,17 @@ local ENTITIES = {
             }
         },
         statemachine = {
-            walkSpeed = 70,
-            chaseSpeed = 120,
+            walkSpeed = 60,
+            chaseSpeed = 110,
             chaseRange = 200,
             stopChaseRange = 300,
-            attackRange = 20,
+            attackRange = 40,
             deathFadeTime = 2
         },
         health = {
             maxHp = 100,
             invulnerabilityTime = 1.0,
+            stunTime = 1.0
         }
     },
     skeleton = {
@@ -111,9 +113,9 @@ local ENTITIES = {
         },
         hitbox = {
             width = 8,
-            height = 16,
-            offsetX = 0,
-            offsetY = -1,
+            height = 15,
+            offsetX = 3,
+            offsetY = 0,
             color = BLUE
         },
         movement = {
@@ -124,7 +126,7 @@ local ENTITIES = {
             animationKey = "simpleAattack",
             windupTime = 0.2,
             openTime = 0.3,
-            cooldownTime = 0.2,
+            cooldownTime = 0.8,
             hitbox = {
                 width = 12,
                 height = 16,
@@ -136,14 +138,15 @@ local ENTITIES = {
         statemachine = {
             walkSpeed = 70,
             chaseSpeed = 120,
-            chaseRange = 200,
-            stopChaseRange = 300,
-            attackRange = 20,
+            chaseRange = 150,
+            stopChaseRange = 200,
+            attackRange = 30,
             deathFadeTime = 2
         },
         health = {
             maxHp = 100,
             invulnerabilityTime = 1.0,
+            stunTime = 1.0
         }
     },
 }

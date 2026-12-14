@@ -41,8 +41,11 @@ function CombatComponent:checkHits(entities, cm)
 
     local hb = self:getHitbox()
     for _, e in ipairs(entities) do
+        -- friendly fire off, enemies can't damage each other
+        local hasPlayer = self.parent.index == "player" or e.index == "player" or false
+
         if e ~= self.parent and not self.alreadyHit[e] and e.takeDamage
-            and cm:CheckCollision(hb, e:getHitbox()) then
+            and cm:CheckCollision(hb, e:getHitbox()) and hasPlayer then
                 self.alreadyHit[e] = true
                 e:takeDamage(self.damage)
         end

@@ -1,4 +1,6 @@
 require "src.ui.Button"
+local EventBus = require "src.systems.EventBus"
+local EVENTS = require "src.data.events"
 
 local Hud = require "src.huds.Hud"
 local GameHud = setmetatable({}, {__index = Hud})
@@ -13,6 +15,17 @@ function GameHud.new(parentScene)
 
     self:load()
 
+    self.ratio = 1
+
+    self.eventHandles = {
+        EventBus.on(EVENTS.PlayerHurt, function(hpRatio)
+            self.ratio = math.max(0, math.min(hpRatio, 1))
+        end),
+        EventBus.on(EVENTS.PlayerDeath, function(hpRatio)
+            self.ratio = 0
+        end),
+    }
+
     return self
 end
 
@@ -22,15 +35,27 @@ end
 
 function GameHud:draw()
     love.graphics.print("GAME RUNNING...", 550, 300)
+    love.graphics.rectangle("line", 20, 20, 300, 30)
+    love.graphics.setColor(GREEN)
+    love.graphics.rectangle("fill", 20, 20, 300*self.ratio, 30)
+    love.graphics.setColor(WHITE)
     Hud.draw(self)
 end
 
--- function GameHud:keypressed(key)
---     if key == "escape" then
---         self.parentScene:togglePause()
---     else
---         Hud.keypressed(self, key)
---     end
--- end
+function GameHud:keypressed(key)
+    if key == "escape" then
+        self.parentScene:togglePause()
+    else
+        Hud.keypressed(self, key)
+    end
+end
+
+function GameHud:destroy()
+    for _, handle in ipairs(self.eventHandles) do
+        handle()
+    end
+    self.eventHandles = {}
+    Hud.destroy(self)
+end
 
 return GameHud

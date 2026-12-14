@@ -12,6 +12,9 @@ local RESOURCES = {
 
 function RESOURCES.loadPersistent()
 
+    RESOURCES.fonts.debugFont = love.graphics.newFont(
+        "assets/fonts/Roboto-VariableFont.ttf", 10
+    )
     RESOURCES.fonts.menuFont = love.graphics.newFont(
         "assets/fonts/CinzelDecorative-Bold.ttf", 32
     )

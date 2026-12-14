@@ -9,10 +9,12 @@ function HealthComponent.new(config, parent)
 
     self.dead = false
 
+    self.isInvulnerable = false
     self.maxHp = config.maxHp
     self.currHp = self.maxHp
     self.invulnerabilityTime = config.invulnerabilityTime
-    self.invTimer = 0
+    self.stunTime = config.stunTime
+    self.currTime = 0
 
     return self
 
@@ -21,13 +23,18 @@ end
 function HealthComponent:update(dt)
     if self.dead then return end
 
-    if self.invTimer > 0 then
-        self.invTimer = self.invTimer - dt
+    self.currTime = self.currTime + dt
+
+    if self.currTime > self.invulnerabilityTime then
+        self.isInvulnerable = false
+    end
+    if self.currTime > self.stunTime then
+        self.isStunned = false
     end
 end
 
 function HealthComponent:takeDamage(dmg)
-    if self.invTimer > 0 or self.dead then
+    if self.isInvulnerable or self.dead then
         return false, false
     end
 
@@ -36,7 +43,9 @@ function HealthComponent:takeDamage(dmg)
         self.dead = true
         return true, true
     end
-    self.invTimer = self.invulnerabilityTime
+    self.isInvulnerable = true
+    self.isStunned = true
+    self.currTime = 0
     return true, false
 end
 
