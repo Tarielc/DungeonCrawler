@@ -1,6 +1,6 @@
 require "src.CONSTANTS"
 require "src.components.AnimationComponent"
-require "src.hitbox"
+require "src.components.hitbox"
 local RESOURCES = require "resources"
 
 Coin = {}

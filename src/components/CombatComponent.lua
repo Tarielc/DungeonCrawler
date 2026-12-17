@@ -1,5 +1,5 @@
 local RESOURCES = require "resources"
-local Hitbox    = require "src.hitbox"
+local Hitbox    = require "src.components.hitbox"
 local CONFIG    = require "CONFIG"
 
 local CombatComponent = {}

@@ -58,7 +58,7 @@ function RESOURCES.loadGame()
     RESOURCES.sprites[ENTITIES.orc.index] = love.graphics.newImage("assets/sprites/orc.png")
     RESOURCES.sprites[ENTITIES.skeleton.index] = love.graphics.newImage("assets/sprites/skeleton.png")
     RESOURCES.sprites.coin = love.graphics.newImage("assets/sprites/coin.png")
-    RESOURCES.sprites.effect = love.graphics.newImage("assets/sprites/smoke.png")
+    RESOURCES.sprites.hitEffect = love.graphics.newImage("assets/sprites/hit.png")
 end
 
 function RESOURCES.unloadGame()
@@ -70,8 +70,8 @@ function RESOURCES.unloadGame()
     RESOURCES.sprites[ENTITIES.skeleton.index] = nil
     RESOURCES.sprites.coin:release()
     RESOURCES.sprites.coin = nil
-    RESOURCES.sprites.effect:release()
-    RESOURCES.sprites.effect = nil
+    RESOURCES.sprites.hitEffect:release()
+    RESOURCES.sprites.hitEffect = nil
 end
 
 return RESOURCES

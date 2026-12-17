@@ -1,4 +1,4 @@
-local Hitbox = require "src.hitbox"
+local Hitbox = require "src.components.hitbox"
 local AnimationComponent = require "src.components.AnimationComponent"
 local CONFIG             = require "CONFIG"
 local RESOURCES          = require "resources"
