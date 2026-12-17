@@ -117,6 +117,7 @@ function FoeStateMachine:enterAttack()
     self.direction = nil
     self.parent:swing()
     self.parent:play("simpleAattack")
+    AudioManager:playSfx(SFX_LIST.entities.attack)
 end
 function FoeStateMachine:updateAttack(dt)
     if self.parent:isAnimationFinished() then
@@ -141,6 +142,7 @@ function FoeStateMachine:enterDeath()
     self.currState = STATES.DEATH
     self.stateTime = 0
     self.parent:play("death")
+    AudioManager:playSfx(SFX_LIST.entities.death)
     self.parent:kill()
 end
 function FoeStateMachine:updateDeath(dt)

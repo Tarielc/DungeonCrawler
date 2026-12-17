@@ -5,7 +5,9 @@ local SFX_LIST = {
         pauseToggle = love.audio.newSource("assets/audio/sfx/ui/Swipe - 1.wav", "static")
     },
     entities = {
-        hurt = love.audio.newSource("assets/audio/sfx/entities/hurt.wav", "static")
+        hurt = love.audio.newSource("assets/audio/sfx/entities/hurt.wav", "static"),
+        death = love.audio.newSource("assets/audio/sfx/entities/hurt.wav", "static"),
+        attack = love.audio.newSource("assets/audio/sfx/entities/attack.wav", "static"),
     }
 }
 

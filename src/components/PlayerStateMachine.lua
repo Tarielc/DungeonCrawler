@@ -79,6 +79,7 @@ function PlayerStateMachine:enterAttack()
     self.stateTime = 0
     self.player:swing()
     self.player:play("simpleAattack")
+    AudioManager:playSfx(SFX_LIST.entities.attack)
 end
 function PlayerStateMachine:updateAttack(dt)
     if self.player:isAnimationFinished() then
@@ -102,6 +103,7 @@ function PlayerStateMachine:enterDeath()
     self.currState = PLAYER_STATES.DEATH
     self.stateTime = 0
     self.player:play("death")
+    AudioManager:playSfx(SFX_LIST.entities.death)
     self.player:kill()
 end
 function PlayerStateMachine:updateDeath(dt)
