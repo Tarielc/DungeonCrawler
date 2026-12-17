@@ -1,7 +1,7 @@
 local AnimationComponent = require "src.components.AnimationComponent"
 local CombatComponent    = require "src.components.CombatComponent"
 local HealthComponent    = require "src.components.HealthComponent"
-local Hitbox             = require "src.hitbox"
+local Hitbox             = require "src.components.hitbox"
 local RESOURCES          = require "resources"
 local CONFIG             = require "CONFIG"
 
@@ -45,7 +45,6 @@ function Entity:init(scene, x, y, config, scale)
     self.statemachine = nil
     -- health
     self.health = HealthComponent.new(self.config.health, self)
-    self.dead = false
 end
 
 function Entity:isAnimationFinished()

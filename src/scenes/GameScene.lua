@@ -7,6 +7,7 @@ local Player = require "src.entities.Player"
 local Foe = require "src.entities.foe"
 local ENTITIES = require "src.data.entities"
 local CollisionManager = require "src.collisionManager"
+local ParticleEffect = require "src.scenes.ParticleEffect"
 
 local Scene = require "src.scenes.Scene"
 local GameScene = setmetatable({}, {__index = Scene})
@@ -20,7 +21,9 @@ function GameScene.new(difficultyModifier)
     self.sceneIndex = "GameScene"
     self.difficultyModifier = difficultyModifier or 1
     self:openHud("GameHud")
-    
+
+    self.effect = ParticleEffect.new(RESOURCES.sprites.effect, 7)
+
     self:load()
     self.isPaused = false
     
@@ -69,7 +72,10 @@ function GameScene:update(dt)
         local object = self.entities[i]
         object:update(dt, self.map)
 
-        object.combat:checkHits(self.entities, self.collisions)
+        local hit, entity = object.combat:checkHits(self.entities, self.collisions)
+        if hit then
+            self.effect:makeEffect(entity.x, entity.y)
+        end
 
         if object.destroyed then
             self:destroyEntity(object, i)
@@ -80,8 +86,10 @@ function GameScene:update(dt)
             self.gameComplete = true
             self:openHud("GameFinishHud", true)
         end
- end
+    end
     
+    self.effect:update(dt)
+
     self.collisions:update(dt)
     self.map:update(dt)
 end
@@ -97,6 +105,8 @@ end
 
 function GameScene:draw()
     self.map:draw()
+
+    self.effect:draw()
 
     for i = #self.entities, 1, -1 do
         self.entities[i]:draw()

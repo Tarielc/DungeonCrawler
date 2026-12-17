@@ -1,5 +1,6 @@
 local RESOURCES = require "resources"
 local Hitbox    = require "src.hitbox"
+local CONFIG    = require "CONFIG"
 
 local CombatComponent = {}
 CombatComponent.__index = CombatComponent
@@ -47,9 +48,12 @@ function CombatComponent:checkHits(entities, cm)
         if e ~= self.parent and not self.alreadyHit[e] and e.takeDamage
             and cm:CheckCollision(hb, e:getHitbox()) and hasPlayer then
                 self.alreadyHit[e] = true
-                e:takeDamage(self.damage)
+                local hit = e:takeDamage(self.damage)
+                return hit, e
         end
     end
+
+    return false, nil
 end
 
 function CombatComponent:update(dt)
@@ -84,7 +88,7 @@ function CombatComponent:getHitbox()
 end
 
 function CombatComponent:draw()
-    if self.doesDamage then
+    if CONFIG.debug and self.doesDamage then
         local hb = self:getHitbox()
         love.graphics.setColor(hb.color)
         love.graphics.rectangle("fill", hb.x, hb.y, hb.width, hb.height)

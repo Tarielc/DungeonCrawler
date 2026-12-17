@@ -5,12 +5,12 @@ local AudioManager = require "src.systems.AudioManager"
 local PlayerStateMachine = {}
 PlayerStateMachine.__index = PlayerStateMachine
 
-function PlayerStateMachine.new(parent, config)
+function PlayerStateMachine.new(player, config)
 
     local self = {}
     setmetatable(self, PlayerStateMachine)
 
-    self.parent = parent
+    self.player = player
 
     self.deathFadeTime = config.deathFadeTime
 
@@ -25,11 +25,13 @@ end
 function PlayerStateMachine:update(dt)
     self.stateTime = self.stateTime + dt
 
-    local moved = self.parent:movement(dt)
-    if moved and self.currState == PLAYER_STATES.IDLE then
-        self:enterMove()
-    elseif not moved and self.currState == PLAYER_STATES.MOVE then
-        self:enterIdle()
+    if not self.player:isDead() then
+        local moved = self.player:movement(dt)
+        if moved and self.currState == PLAYER_STATES.IDLE then
+            self:enterMove()
+        elseif not moved and self.currState == PLAYER_STATES.MOVE then
+            self:enterIdle()
+        end
     end
 
     if self.currState == PLAYER_STATES.IDLE then
@@ -47,7 +49,7 @@ end
 
 function PlayerStateMachine:keypressed(key)
     if self.currState == PLAYER_STATES.IDLE or self.currState == PLAYER_STATES.RUN then
-        if key == "e" and not self.parent:onCooldown() then
+        if key == "e" and not self.player:onCooldown() then
             self:enterAttack()
         end
     end
@@ -56,7 +58,7 @@ end
 ---------------- Idle State ----------------
 function PlayerStateMachine:enterIdle()
     self.currState = PLAYER_STATES.IDLE
-    self.parent:play("idle")
+    self.player:play("idle")
     self.stateTime = 0
 end
 function PlayerStateMachine:updateIdle(dt)
@@ -66,7 +68,7 @@ end
 function PlayerStateMachine:enterMove()
     self.currState = PLAYER_STATES.MOVE
     self.stateTime = 0
-    self.parent:play("run")
+    self.player:play("run")
 end
 function PlayerStateMachine:updateMove(dt)
 
@@ -75,11 +77,11 @@ end
 function PlayerStateMachine:enterAttack()
     self.currState = PLAYER_STATES.ATTACK
     self.stateTime = 0
-    self.parent:swing()
-    self.parent:play("simpleAattack")
+    self.player:swing()
+    self.player:play("simpleAattack")
 end
 function PlayerStateMachine:updateAttack(dt)
-    if self.parent:isAnimationFinished() then
+    if self.player:isAnimationFinished() then
         self:enterIdle()
     end
 end
@@ -87,11 +89,11 @@ end
 function PlayerStateMachine:enterHurt(dmg)
     self.currState = PLAYER_STATES.HURT
     self.stateTime = 0
-    self.parent:play("hurt")
+    self.player:play("hurt")
     AudioManager:playSfx(SFX_LIST.entities.hurt)
 end
 function PlayerStateMachine:updateHurt(dt)
-    if not self.parent:isStunned() then
+    if not self.player:isStunned() then
         self:enterIdle()
     end
 end
@@ -99,12 +101,12 @@ end
 function PlayerStateMachine:enterDeath()
     self.currState = PLAYER_STATES.DEATH
     self.stateTime = 0
-    self.parent:play("death")
-    self.parent:kill()
+    self.player:play("death")
+    self.player:kill()
 end
 function PlayerStateMachine:updateDeath(dt)
     if self.stateTime > self.deathFadeTime then
-        self.parent:flagDestroyed()
+        self.player:flagDestroyed()
     end
 end
 
