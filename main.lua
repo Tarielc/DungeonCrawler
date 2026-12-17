@@ -1,12 +1,11 @@
 require "src.CONSTANTS"
 
-local RESOURCES = require "resources"
 SceneManager = require "src.scenes.SceneManager"
 
 WindowWidth, WindowHeight = love.window.getMode()
 
 function love.load()
-    RESOURCES:loadPersistent()
+    
     SceneManager:load()
 end
 

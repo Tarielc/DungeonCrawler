@@ -1,6 +1,7 @@
 local Scenes = require "src.scenes.SCENES"
 local AudioManager = require "src.systems.AudioManager"
 local CONFIG = require "CONFIG"
+local RESOURCES = require "resources"
 
 local SceneManager = {}
 SceneManager.__index = SceneManager
@@ -15,6 +16,8 @@ function SceneManager:load()
     self.currentScene = nil
     self.currentSceneId = nil
     self.nextSceneId = nil
+
+    RESOURCES:loadPersistent()
 
     self.audioManager = AudioManager.new()
     
