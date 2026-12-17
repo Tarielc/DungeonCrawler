@@ -1,5 +1,6 @@
 require "src.ui.Button"
 local EventBus = require "src.systems.EventBus"
+local CONFIG = require "CONFIG"
 local EVENTS = require "src.data.events"
 
 local Hud = require "src.huds.Hud"
@@ -16,6 +17,7 @@ function GameHud.new(parentScene)
     self:load()
 
     self.ratio = 1
+    self.level = ((self.parentScene.difficultyModifier - 1) / CONFIG.scaleFactor) + 1
 
     self.eventHandles = {
         EventBus.on(EVENTS.PlayerHurt, function(hpRatio)
@@ -34,11 +36,15 @@ function GameHud:load()
 end
 
 function GameHud:draw()
+    -- healthbar
     love.graphics.print("GAME RUNNING...", 550, 300)
     love.graphics.rectangle("line", 20, 20, 300, 30)
     love.graphics.setColor(GREEN)
     love.graphics.rectangle("fill", 20, 20, 300*self.ratio, 30)
     love.graphics.setColor(WHITE)
+
+    -- level
+    love.graphics.print("Level: "..self.level, WindowWidth - 80, 20)
     Hud.draw(self)
 end
 

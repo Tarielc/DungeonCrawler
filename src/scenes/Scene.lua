@@ -43,12 +43,12 @@ function Scene:mousepressed(x, y, button)
     end
 end
 
-function Scene:openHud(hudIndex)
+function Scene:openHud(hudIndex, ...)
     assert(huds[hudIndex], "[Hud Manager] Invalid HUD: "..tostring(hudIndex))
     self:closeHud()
     
     self.currHudIndex = hudIndex
-    self.currHud = huds[hudIndex].createHud(self)
+    self.currHud = huds[hudIndex].createHud(self, ...)
 end
 
 function Scene:closeHud()

@@ -12,12 +12,13 @@ local Scene = require "src.scenes.Scene"
 local GameScene = setmetatable({}, {__index = Scene})
 GameScene.__index = GameScene
 
-function GameScene.new()
+function GameScene.new(difficultyModifier)
 
     local self = setmetatable({}, GameScene)
 
     Scene.init(self)
     self.sceneIndex = "GameScene"
+    self.difficultyModifier = difficultyModifier or 1
     self:openHud("GameHud")
     
     self:load()
@@ -32,9 +33,9 @@ function GameScene:load()
     self.entities = {}
 
     self.player = Player.new(self, 300, 200, 2)
-    local orc1 = Foe.new(self, 400, 500, ENTITIES.orc, 2)
-    local orc2 = Foe.new(self, 500, 500, ENTITIES.orc, 2)
-    local skeleton = Foe.new(self, 600, 500, ENTITIES.skeleton, 2)
+    local orc1 = Foe.new(self, 400, 500, ENTITIES.orc, 2, self.difficultyModifier)
+    local orc2 = Foe.new(self, 500, 500, ENTITIES.orc, 2, self.difficultyModifier)
+    local skeleton = Foe.new(self, 600, 500, ENTITIES.skeleton, 2, self.difficultyModifier)
     
     table.insert(self.entities, self.player)
     table.insert(self.entities, orc1)
@@ -54,7 +55,12 @@ function GameScene:update(dt)
     -- before the pause
     Scene.update(self, dt)
 
-    if self.isPaused then
+    if not self.gameComplete and (self.player == nil or self.player:isDestroyed() == true) then
+        self.gameComplete = true
+        self:openHud("GameFinishHud", false)
+    end
+
+    if self.isPaused or self.gameComplete then
         return
     end
     -- everything below this is frozen during pause
@@ -71,7 +77,8 @@ function GameScene:update(dt)
 
         -- simple win condidition
         if object == self.player and #self.entities == 1 then
-            print("WON!")
+            self.gameComplete = true
+            self:openHud("GameFinishHud", true)
         end
  end
     

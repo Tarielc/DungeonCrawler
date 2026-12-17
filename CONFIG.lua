@@ -1,4 +1,6 @@
 local CONFIG = {
+    scaleFactor = 0.2,
+    
     debug = true,
 
     boxX = 15,

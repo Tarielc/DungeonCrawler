@@ -81,17 +81,17 @@ function SceneManager:mousepressed(x, y, button)
     end
 end
 
-function SceneManager:switchTo(newSceneId)
+function SceneManager:switchTo(newSceneId, force, ...)
     assert(Scenes[newSceneId], "[SceneManager] Invalid NextSceneId: " .. tostring(NextSceneId))
     self.nextSceneId = newSceneId
-    self:applySceneChange()
+    self:applySceneChange((force == true), ...)
 end
 
-function SceneManager:applySceneChange()
+function SceneManager:applySceneChange(force, ...)
     assert(Scenes[self.nextSceneId], "[SceneManager] Invalid NextSceneId: " .. tostring(NextSceneId))
 
     -- change the scene, if necessary
-    if self.nextSceneId ~= self.currentSceneId  then
+    if self.nextSceneId ~= self.currentSceneId or force  then
         self.prevSceneId = self.currentSceneId
         -- release resources of current scene they aren't needed anymore
         if self.currentScene then
@@ -100,19 +100,19 @@ function SceneManager:applySceneChange()
                 self.currentScene:destroy()
             end
             -- shared resources across different classes
-            if Scenes[self.currentSceneId].unloadSceneResources then
+            if Scenes[self.currentSceneId].unloadSceneResources and force == false then
                 Scenes[self.currentSceneId].unloadSceneResources()
             end
         end
 
         -- load needed resources for the scene
         self.currentSceneId = self.nextSceneId
-        if Scenes[self.currentSceneId].loadSceneResources then
+        if Scenes[self.currentSceneId].loadSceneResources and force == false then
             Scenes[self.currentSceneId].loadSceneResources()
         end
         
         -- create a scene
-        self.currentScene = Scenes[self.currentSceneId].createScene()
+        self.currentScene = Scenes[self.currentSceneId].createScene(...)
         assert(self.currentScene, "[SceneManager] Something went wrong while create CurrentScene")
     end
 

@@ -11,7 +11,7 @@ function CombatComponent.new(config, parent)
 
     self.parent = parent
 
-    self.damage = config.damage
+    self.damage = config.damage * (self.parent.difficultyModifier or 1)
     self.animName = config.animationKey
     self.windupTime = config.windupTime
     self.openTime = config.openTime

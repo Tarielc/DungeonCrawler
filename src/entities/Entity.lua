@@ -215,6 +215,10 @@ function Entity:moveY(dy)
     return mapCollides
 end
 
+function Entity:isDestroyed()
+    return self.destroyed
+end
+
 function Entity:flagDestroyed()
     self.destroyed = true
 end

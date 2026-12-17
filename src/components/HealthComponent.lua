@@ -10,7 +10,7 @@ function HealthComponent.new(config, parent)
     self.dead = false
 
     self.isInvulnerable = false
-    self.maxHp = config.maxHp
+    self.maxHp = config.maxHp * (self.parent.difficultyModifier or 1)
     self.currHp = self.maxHp
     self.invulnerabilityTime = config.invulnerabilityTime
     self.stunTime = config.stunTime

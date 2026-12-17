@@ -3,8 +3,10 @@ local FoeStateMachine       = require "src.components.FoeStateMachine"
 local Foe = setmetatable({}, Entity)
 Foe.__index = Foe
 
-function Foe.new(scene, x, y, config, scale)
+function Foe.new(scene, x, y, config, scale, difficultyModifier)
     local self = setmetatable({}, Foe)
+
+    self.difficultyModifier = difficultyModifier
 
     Entity.init(self, scene, x, y, config, scale)
 

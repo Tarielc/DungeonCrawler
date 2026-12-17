@@ -2,6 +2,7 @@ local SettingsHud = require "src.huds.SettingsHud"
 local MainMenuHud = require "src.huds.MainMenuHud"
 local GameHud = require "src.huds.GameHud"
 local PauseHud = require "src.huds.PauseHud"
+local GameFinishHud = require "src.huds.GameFinishHud"
 
 local function executeResourceCallback(callbackFunction)
     assert(
@@ -27,6 +28,10 @@ local Huds = {
         name = "GameHud",
         createHud = GameHud.new,
     },
+    GameFinishHud = {
+        name = "GameFinishHud",
+        createHud = GameFinishHud.new,
+    }
 }
 
 return Huds
