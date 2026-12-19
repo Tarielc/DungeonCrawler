@@ -8,3 +8,6 @@ Music:
 UI Sound Packs:
 - [JDSherbert](https://jdsherbert.itch.io/)
 - [TomMusic](https://tommusic.itch.io/)
+
+Background:
+- [Anato Finnstark](https://www.artstation.com/anto-finnstark)

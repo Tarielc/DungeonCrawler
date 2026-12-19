@@ -37,17 +37,32 @@ function MainMenuHud:load()
     self:menuNavigationToButtons(self.menuStartX, self.menuStartY)
 
     -- SOCIAL ICON
-    self.socialIcon = love.graphics.newImage("assets/menu/socialIcon.png")
-    local socialX = WindowWidth - self.marginX - self.socialIcon:getWidth()
+    self.githubIcon = love.graphics.newImage("assets/menu/github.png")
+    self.githubUrl = "https://github.com/Tarielc/DungeonCrawler"
+    self.artstationIcon = love.graphics.newImage("assets/menu/artstation.png")
+    self.artstationUrl = "https://www.artstation.com/anto-finnstark"
+    local socialX = WindowWidth - self.marginX - self.githubIcon:getWidth() -- they are both 32, so ignore for now
     local socialY = self.marginY
-    self.socialUrl = "https://github.com/Tarielc/DungeonCrawler"
+    local socialGapY = 40
 
     table.insert(self.buttons, Button.new(
-        socialX, socialY, self.socialIcon:getWidth(), self.socialIcon:getHeight(),
-        function(button) love.system.openURL(self.socialUrl) end,
+        socialX, socialY, self.githubIcon:getWidth(), self.githubIcon:getHeight(),
+        function(button) love.system.openURL(self.githubUrl) end,
         function(button)
             local box = button.clickBox
-            love.graphics.draw(self.socialIcon, box.x, box.y)
+            love.graphics.draw(self.githubIcon, box.x, box.y)
+            love.graphics.setColor(1, 1, 1, 1)
+        end,
+        function(button)
+            love.graphics.setColor(1, 1, 1, button.hovered and 1 or 0.7)
+        end
+    ))
+    table.insert(self.buttons, Button.new(
+        socialX, socialY + socialGapY, self.artstationIcon:getWidth(), self.artstationIcon:getHeight(),
+        function(button) love.system.openURL(self.artstationUrl) end,
+        function(button)
+            local box = button.clickBox
+            love.graphics.draw(self.artstationIcon, box.x, box.y)
             love.graphics.setColor(1, 1, 1, 1)
         end,
         function(button)
@@ -67,8 +82,10 @@ function MainMenuHud:destroy()
     Hud.destroy(self)
     self.logo:release()
     self.logo = nil
-    self.socialIcon:release()
-    self.socialIcon = nil
+    self.githubIcon:release()
+    self.githubIcon = nil
+    self.artstationIcon:release()
+    self.artstationIcon = nil
 end
 
 return MainMenuHud
