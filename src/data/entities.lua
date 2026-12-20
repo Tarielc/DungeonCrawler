@@ -144,7 +144,7 @@ local ENTITIES = {
             deathFadeTime = 2
         },
         health = {
-            maxHp = 100,
+            maxHp = 50,
             invulnerabilityTime = 1.0,
             stunTime = 1.0
         }
