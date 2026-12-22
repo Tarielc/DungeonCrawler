@@ -37,7 +37,6 @@ end
 
 function GameHud:draw()
     -- healthbar
-    love.graphics.print("GAME RUNNING...", 550, 300)
     love.graphics.rectangle("line", 20, 20, 300, 30)
     love.graphics.setColor(GREEN)
     love.graphics.rectangle("fill", 20, 20, 300*self.ratio, 30)
