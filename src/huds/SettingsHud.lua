@@ -1,4 +1,5 @@
 require "src.ui.Button"
+local CONFIG = require "CONFIG"
 
 local Hud = require "src.huds.Hud"
 local SettingsHud = setmetatable({}, {__index = Hud})
@@ -19,9 +20,8 @@ end
 function SettingsHud:load()
     --- NAVIGATION ITEMS OF THE PAGE
     self.menu_navigation = {
-        -- {label="Continue", event= function() end},
-        {label="Display Size", event = nil},
-        {label="Sound", event = nil},
+        {label="Debug", event=function() self:toggleDebug() end, val=function() return CONFIG.debug and "(ON)" or "(OFF)" end},
+        {label="Sound", event = nil,},
         {label="Music", event = nil},
         {label="Back", event = function() self.parentScene:prevHud() end}
     }
@@ -33,6 +33,12 @@ function SettingsHud:draw()
     love.graphics.rectangle("fill", 0, 0, WindowWidth, WindowHeight)
     love.graphics.setColor(1, 1, 1, 1)
     Hud.draw(self)
+end
+
+function SettingsHud:toggleDebug()
+    CONFIG.debug = not CONFIG.debug
+    self.buttons = {}
+    self:menuNavigationToButtons()
 end
 
 return SettingsHud

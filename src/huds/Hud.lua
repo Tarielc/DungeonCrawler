@@ -102,12 +102,19 @@ function Hud:menuNavigationToButtons(x, y)
     local startY = y or (WindowHeight / 2 - self:getMenuHeight() / 2)
     for i, item in ipairs(self.menu_navigation) do
         local currY = startY + (i-1) * self.gapY
+
+        local value = type(item.val) == "function"
+            and item.val()
+            or item.val
+        
         local text = item.label
-        if item.val ~= nil then
-            text = text .. " " .. tostring(item.val)
+
+        if value ~= nil then
+            text = text .. " " .. tostring(value)
         end
         
         local width = RESOURCES.fonts.menuFont:getWidth(text)
+
         table.insert(self.buttons, Button.new(
             startX - width / 2, currY, width, RESOURCES.fonts.menuFont:getHeight(),
             item.event,
@@ -117,6 +124,37 @@ function Hud:menuNavigationToButtons(x, y)
     end
 
     return startX, startY
+end
+
+function Hud:refreshMenuItem(index)
+    local item = self.menu_navigation[index]
+    local button = self.buttons[index]
+
+    if not item or not button then return end
+
+    local value = type(item.val) == "function"
+        and item.val()
+        or item.val
+
+    local text = item.label
+
+    if value ~= nil then
+        text = text .. " " .. tostring(value)
+    end
+        
+    local width = RESOURCES.fonts.menuFont:getWidth(text)
+
+    button.x = WindowWidth / 2 - width / 2
+    button.w = width
+
+    button.draw = function(button)
+        self:drawManuItem(
+            text,
+            WindowWidth / 2,
+            button.y,
+            self.curr_option == index or button.hovered
+        )
+    end
 end
 
 function Hud:drawMenuItem(text, x, y, selected)
