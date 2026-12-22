@@ -38,7 +38,7 @@ function GameScene:load()
 
     self.player = Player.new(self, 300, 200, 2)
     local orc1 = Foe.new(self, 400, 500, ENTITIES.orc, 2, self.difficultyModifier)
-    local orc2 = Foe.new(self, 500, 500, ENTITIES.orc, 2, self.difficultyModifier)
+    local orc2 = Foe.new(self, 800, 150, ENTITIES.orc, 2, self.difficultyModifier)
     local skeleton = Foe.new(self, 600, 500, ENTITIES.skeleton, 2, self.difficultyModifier)
     
     table.insert(self.entities, self.player)
