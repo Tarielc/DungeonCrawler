@@ -45,6 +45,12 @@ function Player:takeDamage(dmg)
     return damaged, lethal
 end
 
+function Player:mousepressed(x,y,button)
+    if self.statemachine then
+        self.statemachine:mousepressed(x,y,button)
+    end
+end
+
 -- Control PLAYERNO movement
 function Player:movement(dt)
     local move_h = 0

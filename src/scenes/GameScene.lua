@@ -127,7 +127,7 @@ end
 function GameScene:mousepressed(x, y, button)
     Scene.mousepressed(self, x, y, button)
     if self.player and self.player.mousepressed then
-        self.player.mousepressed(self, x, y, button)
+        self.player:mousepressed(x, y, button)
     end
 end
 

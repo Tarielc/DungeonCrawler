@@ -54,6 +54,11 @@ function PlayerStateMachine:keypressed(key)
         end
     end
 end
+function PlayerStateMachine:mousepressed(x,y,button)
+    if button == 1 then
+        self:enterAttack()
+    end
+end
 
 ---------------- Idle State ----------------
 function PlayerStateMachine:enterIdle()
